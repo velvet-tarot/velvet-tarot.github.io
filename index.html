@@ -780,6 +780,25 @@
       const code = (raw || "").trim().toUpperCase().replace(/\s+/g, "");
       return code === "VELVET29";
     }
+    // One-tap auto unlock via ?unlock=VELVET29
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlCode = params.get("unlock");
+      if (urlCode && checkUnlockCode(urlCode)) {
+        markUnlocked();
+        params.delete("unlock");
+        const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+        window.history.replaceState({}, "", cleanUrl);
+        window.addEventListener("DOMContentLoaded", () => {
+          const t = document.getElementById("toast");
+          if (t) {
+            t.textContent = "프리미엄 해금권이 자동 적용됐어요 ✨";
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 3200);
+          }
+        });
+      }
+    } catch (_) {}
 
     (function () {
       const $ = (id) => document.getElementById(id);

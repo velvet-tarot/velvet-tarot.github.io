@@ -423,6 +423,86 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Instant reading card */
+    .reading-wrap {
+      margin: 14px 0 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .reading-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .reading-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(233, 201, 126, 0.14);
+      border: 1px solid rgba(233, 201, 126, 0.42);
+      color: var(--gold);
+    }
+    .reading-tag.rose {
+      background: rgba(226, 139, 154, 0.16);
+      border-color: rgba(226, 139, 154, 0.45);
+      color: #FFD5DC;
+    }
+    .reading-block {
+      background: rgba(20, 16, 38, 0.65);
+      border: 1px solid rgba(233, 201, 126, 0.22);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .reading-block h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--gold);
+      margin: 0 0 6px;
+    }
+    .reading-block p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0;
+      white-space: pre-line;
+    }
+    .reading-lucky {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+    @media (max-width: 420px) {
+      .reading-lucky { grid-template-columns: 1fr; }
+    }
+    .lucky-item {
+      background: rgba(46, 37, 79, 0.55);
+      border: 1px solid rgba(233, 201, 126, 0.2);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .lucky-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .lucky-item strong { color: var(--gold); }
+    .reading-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: #FFD5DC;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -435,29 +515,32 @@
         <circle cx="48" cy="37" r="2" fill="#E9C97E"/>
       </svg>
       <h1>2,000원 연애·재결합·운세점</h1>
-      <p class="subtitle">한 줄 컷 말고, 상황 맞춰 꼼꼼하게 정리해 드리는 1:1 풀이</p>
-      <div class="price-badge">전 항목 2,000원 · 비밀 보장 · 빠른 회신</div>
+      <p class="subtitle">생년월일 입력 즉시 확인하는 60갑자·오행·2027 정미년 맞춤 풀이</p>
+      <div class="price-badge">즉시 결과 확인 · 복채 2,000원(자율) · 비밀 보장</div>
     </header>
 
     <div class="steps" aria-label="이용 방법">
-      <div class="step"><b><span class="n">1</span>주문서 작성</b>아래 항목과 정보를 입력해 주세요.</div>
-      <div class="step"><b><span class="n">2</span>주문 내용 복사</b>접수 번호가 담긴 주문 내용을 복사해요.</div>
-      <div class="step"><b><span class="n">3</span>카카오페이 송금</b>복사한 주문 내용과 함께 카카오페이로 2,000원을 바로 보내 주세요.</div>
+      <div class="step"><b><span class="n">1</span>정보 입력</b>항목과 생년월일을 적어 주세요.</div>
+      <div class="step"><b><span class="n">2</span>즉시 풀이 확인</b>60갑자·오행·상대방 궁합이 바로 열려요.</div>
+      <div class="step"><b><span class="n">3</span>복채 2,000원</b>풀이가 마음에 드셨다면 카카오페이로 가볍게 응원해 주세요.</div>
     </div>
 
     <section class="receipt" id="receipt-box" aria-live="polite">
-      <h2>주문서가 준비됐어요</h2>
+      <h2>맞춤 풀이가 도착했어요</h2>
       <p>접수 번호 <span class="receipt-code" id="rcp-code">-</span></p>
       <p id="rcp-summary"></p>
-      <textarea class="receipt-text" id="rcp-text" readonly aria-label="주문 요약 내용"></textarea>
-      <p class="copy-note" id="copy-note">아래 버튼으로 카카오페이 2,000원 송금을 완료해 주세요. (주문 내용은 보관·전달용으로 복사할 수 있어요)</p>
+
+      <div class="reading-wrap" id="reading-output"></div>
+
+      <textarea class="receipt-text" id="rcp-text" readonly aria-label="풀이 요약 내용" style="min-height:110px;"></textarea>
+      <p class="copy-note" id="copy-note">풀이가 마음에 드셨다면 아래 카카오페이 버튼으로 복채 2,000원을 보내주세요!</p>
       <div class="receipt-actions">
-        <a class="btn-primary" id="btn-kakaopay" href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">카카오페이로 2,000원 송금하기</a>
-        <button type="button" class="btn-ghost btn-rose" id="btn-copy-order">주문 내용 복사하기</button>
-        <button type="button" class="btn-ghost" id="btn-new-order">처음부터 다시 작성</button>
+        <a class="btn-primary" id="btn-kakaopay" href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">카카오페이로 복채 2,000원 보내기</a>
+        <button type="button" class="btn-ghost btn-rose" id="btn-copy-order">풀이 내용 복사하기</button>
+        <button type="button" class="btn-ghost" id="btn-new-order">다른 고민 다시 보기</button>
       </div>
-      <p class="openchat-notice" id="openchat-notice">입금자명과 주문서 작성 시 적은 이름이 같으면 확인이 더 빨라요!</p>
-      <p class="receipt-sub">카카오페이로 <strong>2,000원</strong> 송금이 확인되면, 순서대로 1:1 맞춤 풀이를 준비해 드립니다.</p>
+      <p class="openchat-notice" id="openchat-notice">※ 본 풀이는 생년월일 기반 명리(60갑자·오행·띠 상성) 참고·재미용 해석이며, 의료·법률·투자 등 전문 자문을 대체하지 않습니다.</p>
+      <p class="receipt-sub">계좌번호 노출 없이 <strong>카카오페이</strong>로 가볍게 복채를 남길 수 있어요.</p>
     </section>
 
     <form id="order-form" novalidate>
@@ -527,15 +610,15 @@
       </div>
 
       <div class="box">
-        <div class="box-title">3. 카카오페이 송금 · 2,000원</div>
-        <div class="bank-box" id="bank-display">계좌번호 노출 없이 카카오페이로 바로 2,000원을 보낼 수 있어요.<br /><a href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="color:#E9C97E;font-weight:700;text-decoration:underline;display:inline-block;margin-top:6px;">카카오페이로 2,000원 송금 열기 →</a></div>
+        <div class="box-title">3. 바로 결과 보기 · 복채 2,000원(자율)</div>
+        <div class="bank-box" id="bank-display">버튼을 누르면 화면에서 <strong>즉시 맞춤 풀이</strong>가 열립니다.<br />풀이가 도움이 되셨다면 결과 화면의 카카오페이 버튼으로 계좌 노출 없이 복채 2,000원을 남길 수 있어요.</div>
         <div class="field" style="margin-top:12px;">
-          <label for="f-depositor">입금자명 (또는 회신받을 연락처·닉네임)</label>
-          <input id="f-depositor" type="text" placeholder="예: 김민지 / 인스타 @id" required />
+          <label for="f-depositor">호칭 / 메모 (선택)</label>
+          <input id="f-depositor" type="text" placeholder="예: 김민지 / 선택 입력" />
         </div>
-        <button type="submit" class="btn-primary">주문서 만들기 (2,000원)</button>
+        <button type="submit" class="btn-primary">지금 바로 운세 풀이 보기</button>
         <p class="disclaimer">
-          ※ 본 풀이는 사주·명리 기반의 참고·재미용 콘텐츠이며, 의료·법률·투자 등 전문 자문을 대체하지 않습니다. 풀이 발송 후에는 단순 변심 환불이 어렵습니다.
+          ※ 본 풀이는 사주·명리 기반의 참고·재미용 콘텐츠이며, 의료·법률·투자 등 전문 자문을 대체하지 않습니다. 복채는 자율 후원 방식입니다.
         </p>
       </div>
     </form>
@@ -683,7 +766,6 @@
         if (!nameEl.value.trim()) { nameEl.focus(); toast("닉네임을 입력해 주세요"); return; }
         if (!birthEl.value) { birthEl.focus(); toast("생년월일을 선택해 주세요"); return; }
         if (!concernEl.value.trim()) { concernEl.focus(); toast("현재 상황·고민을 적어 주세요"); return; }
-        if (!depEl.value.trim()) { depEl.focus(); toast("입금자명을 입력해 주세요"); return; }
 
         const showPartner = $("partner-wrap").classList.contains("open");
         const order = {
@@ -697,26 +779,230 @@
           partnerBirth: showPartner ? ($("f-pbirth").value || "") : "",
           partnerMeta: showPartner ? $("f-pmeta").value.trim() : "",
           concern: concernEl.value.trim(),
-          depositor: depEl.value.trim()
+          depositor: depEl.value.trim() || nameEl.value.trim()
         };
 
-        currentOrderText = formatOrderText(order);
+        const reading = generateReading(order);
+        renderReading(reading);
+        currentOrderText = reading.copyText;
 
         $("rcp-code").textContent = order.code;
-        $("rcp-summary").textContent = order.name + "님 · " + order.topic + " · 입금자명 " + order.depositor;
+        $("rcp-summary").textContent = order.name + "님 · " + order.topic + " · " + reading.ganji + "년생 (" + reading.zodiac + "띠 · " + reading.element + ")";
         $("rcp-text").value = currentOrderText;
 
         $("receipt-box").classList.add("show");
         $("order-form").style.display = "none";
 
         $("btn-kakaopay").href = KAKAOPAY_URL;
-        $("openchat-notice").textContent = "입금자명과 주문서 작성 시 적은 이름이 같으면 확인이 더 빨라요!";
-
         window.scrollTo({ top: 0, behavior: "smooth" });
-
-        // Try to copy automatically (still triggered by the submit tap)
-        await copyOrder(true);
+        toast("맞춤 풀이가 준비됐어요!");
       });
+
+      function hashStr(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return Math.abs(h);
+      }
+
+      const STEMS = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
+      const STEM_EL = ["목(木)", "목(木)", "화(火)", "화(火)", "토(土)", "토(土)", "금(金)", "금(金)", "수(水)", "수(水)"];
+      const BRANCHES = ["자(子)", "축(丑)", "인(寅)", "묘(卯)", "진(辰)", "사(巳)", "오(午)", "미(未)", "신(申)", "유(酉)", "술(戌)", "해(亥)"];
+      const ZODIAC = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
+      const EL_TRAIT = {
+        "목(木)": "성장과 직관이 강해 새로운 인연과 가능성을 빠르게 읽어내는 기질이에요. 다만 한 번 마음이 움직이면 상대의 속도보다 앞서갈 수 있어 호흡을 맞추는 것이 중요합니다.",
+        "화(火)": "감정 표현이 솔직하고 따뜻한 온기가 있어 주변에 자연스럽게 시선을 끄는 타입이에요. 2027년 정미년(丁未年)의 불·흙 기운과 맞물려 존재감과 매력이 한층 또렷해집니다.",
+        "토(土)": "신뢰와 안정감을 중시하며 쉽게 흔들리지 않는 단단한 결을 갖고 있어요. 늦게 핀 꽃처럼 진심을 확인할수록 관계가 깊어지는 편입니다.",
+        "금(金)": "기준이 분명하고 섬세한 판단력을 지닌 타입이에요. 말보다 행동과 진정성을 먼저 살피기 때문에, 한 번 마음을 연 인연에는 오래 책임을 다합니다.",
+        "수(水)": "유연한 공감 능력과 깊은 사유를 가진 기질이에요. 겉으로는 담담해 보여도 속으로는 상대의 작은 변화까지 놓치지 않고 오래 기억하는 편입니다."
+      };
+      const EL_2027 = {
+        "목(木)": "정미년(丁未年)의 화·토 기운이 목의 에너지를 바깥으로 끌어내는 해예요. 숨겨 두던 마음을 표현할수록 좋은 흐름으로 이어집니다.",
+        "화(火)": "2027년은 같은 화(火)의 온기가 겹쳐 감정과 매력이 크게 살아나는 해입니다. 다만 조급하게 결론 내리기보다 여운을 남기는 편이 유리해요.",
+        "토(土)": "정미년의 화생토(火生土) 기운이 뒷받침되어 관계의 기반이 단단해지는 해예요. 흔들리던 관계가 제자리를 찾기 좋습니다.",
+        "금(金)": "불의 기운이 강한 해라 스스로를 너무 몰아붙이기 쉽지만, 기준을 살짝만 낮추면 뜻밖의 부드러운 인연이 스며듭니다.",
+        "수(水)": "강한 화(火) 기운을 균형 있게 잡아 주는 귀한 흐름이에요. 감정싸움을 피하고 한 템포 쉬어가면 주도권이 자연스럽게 넘어옵니다."
+      };
+      const COLORS = ["딥 와인", "샴페인 골드", "네이비 블루", "세이지 그린", "아이보리", "더스티 로즈"];
+      const KEYWORDS = ["기다림보다 리듬", "솔직한 한 문장", "적당한 거리두기", "먼저 웃는 여유", "작은 약속 지키기", "속도 조절"];
+
+      function getGanjiInfo(dateStr) {
+        const y = parseInt((dateStr || "2000-01-01").slice(0, 4), 10) || 2000;
+        const m = parseInt((dateStr || "2000-01-01").slice(5, 7), 10) || 1;
+        const d = parseInt((dateStr || "2000-01-01").slice(8, 10), 10) || 1;
+        const sIdx = ((y - 4) % 10 + 10) % 10;
+        const bIdx = ((y - 4) % 12 + 12) % 12;
+        return {
+          y, m, d,
+          ganji: STEMS[sIdx] + BRANCHES[bIdx],
+          zodiac: ZODIAC[bIdx],
+          element: STEM_EL[sIdx],
+          elKey: STEM_EL[sIdx].slice(0, 1)
+        };
+      }
+
+      function generateReading(order) {
+        const me = getGanjiInfo(order.birth);
+        const seed = hashStr(order.birth + "|" + order.topic + "|" + order.gender + "|" + (order.birthTime || "") + "|" + (order.partnerBirth || ""));
+        const luckyColor = COLORS[seed % COLORS.length];
+        const luckyNum = ((seed >> 3) % 9) + 1;
+        const luckyKey = KEYWORDS[(seed >> 5) % KEYWORDS.length];
+        const timingMonths = [
+          "1~2월 (겨울 끝자락, 마음이 먼저 움직이는 시기)",
+          "3~4월 (봄 초입, 대화와 연락이 자연스럽게 트이는 시기)",
+          "5~6월 (상반기 후반, 관계의 방향이 선명해지는 시기)",
+          "7~8월 (한여름, 감정 표현과 결단이 힘을 얻는 시기)",
+          "9~10월 (초가을, 오해가 풀리고 균형을 되찾는 시기)",
+          "11~12월 (연말, 다음 해까지 이어질 인연이 굳어지는 시기)"
+        ];
+        const bestTiming = timingMonths[(seed >> 7) % timingMonths.length];
+
+        let mainTitle = "핵심 풀이";
+        let mainBody = "";
+        if (order.topic.includes("재결합")) {
+          mainTitle = "재결합운 · 속마음 흐름";
+          const opts = [
+            "상대방 쪽에서도 관계가 완전히 지워졌다고 보기는 어렵습니다. 다만 먼저 손을 내밀기엔 자존심과 망설임이 겹쳐 있는 흐름이에요.\n\n연락을 재촉하기보다 짧은 안부나 일상적인 접점으로 부담을 낮추는 쪽이 훨씬 잘 통합니다. 감정을 길게 쏟아내는 장문은 오히려 방어심을 키울 수 있으니 가볍게 여지를 남기세요.",
+            "지금은 서로의 감정이 식었다기보다 지친 마음이 앞선 구간에 가깝습니다. 잠시 숨 고를 시간이 지나야 '그래도 그때가 괜찮았지' 하는 생각이 또렷해지는 흐름이에요.\n\n특히 " + bestTiming + " 무렵에 상대 쪽에서 먼저 신호를 보내거나 우연한 계기가 생기기 좋습니다. 그때 과거의 서운함보다 달라진 분위기를 보여 주는 것이 핵심이에요.",
+            "두 분의 흐름은 당장 결론을 내기보다 온도 차를 줄이는 과정이 먼저 필요합니다. 마음이 남아 있더라도 같은 패턴이 반복될까 봐 조심스러워하는 기색이 읽힙니다.\n\n지금은 관계를 다시 묶으려 하기보다 내 컨디션과 일상을 먼저 정돈해 두세요. 한결 편안해진 모습을 보일 때 상대의 관심도 다시 움직입니다."
+          ];
+          mainBody = opts[seed % opts.length];
+        } else if (order.topic.includes("연애")) {
+          mainTitle = "연애운 · 썸과 진행 흐름";
+          const opts = [
+            "호감이 오가지만 서로 확신을 기다리느라 속도가 조금 더딘 구간입니다. 먼저 작은 질문이나 가벼운 약속 하나만 건네도 관계가 의외로 부드럽게 앞으로 나아가요.\n\n지금은 완벽한 타이밍을 재기보다 진심이 묻어나는 담백한 표현이 가장 큰 힘을 발휘합니다.",
+            "주변 시선이나 생각보다 '함께 있을 때의 편안함'이 인연을 결정짓는 흐름이에요. 겉으로 티가 크게 나지 않아도 상대는 " + order.name + "님의 말투와 태도를 꽤 섬세하게 기억하고 있습니다.\n\n" + bestTiming + " 전후로 관계가 한 단계 가까워질 계기가 보입니다.",
+            "매력이 자연스럽게 드러나는 시기라 관심의 폭은 넓어지는 편입니다. 다만 여러 갈래에 에너지를 나누기보다, 대화할 때 숨이 편한 한 사람에게 집중할수록 만족도가 훨씬 커져요."
+          ];
+          mainBody = opts[seed % opts.length];
+        } else if (order.topic.includes("2027")) {
+          mainTitle = "2027년 정미년(丁未年) 전체 흐름";
+          mainBody = "상반기는 그동안 쌓인 피로를 털어 내고 내 기준을 다시 세우는 정비 구간입니다. 억지로 속도를 올리기보다 작은 성취를 꾸준히 쌓는 편이 훨씬 크게 돌아옵니다.\n\n하반기로 갈수록 새로운 제안이나 사람 덕을 보는 흐름이 살아나요. 특히 " + bestTiming + " 무렵의 선택이 2027년 전체의 만족도를 좌우합니다.";
+        } else {
+          mainTitle = "금전 · 진로 · 현실 흐름";
+          mainBody = "단번에 판을 뒤집는 무리수보다 새는 구멍을 막고 확실한 선택지에 집중할 때 성과가 빠르게 안정되는 흐름입니다.\n\n" + bestTiming + " 무렵에는 주변의 정보나 제안 중에서 진짜와 소음을 가려내는 눈이 특히 중요해요. 조급한 결정만 피해도 손해는 크게 줄고 기회가 남습니다.";
+        }
+
+        const cautionPool = [
+          "상대의 짧은 답장이나 침묵을 최악의 의미로 단정하지 마세요. 대부분은 내 잘못보다 상대의 컨디션·바쁨 문제일 가능성이 큽니다.",
+          "감정이 가장 올라온 밤 시간대의 충동적인 연락·결정은 하루만 미뤄 두세요. 다음 날 낮에 보면 훨씬 나은 선택이 보입니다.",
+          "주변의 과한 추측이나 인터넷 글에 흔들리기보다, 내가 직접 확인한 사실만 기준으로 삼는 편이 마음을 지킵니다."
+        ];
+        const caution = cautionPool[(seed >> 2) % cautionPool.length];
+
+        let compatBlock = null;
+        if (order.partnerBirth) {
+          const p = getGanjiInfo(order.partnerBirth);
+          const pairSeed = hashStr(order.birth + ":" + order.partnerBirth);
+          const score = 68 + (pairSeed % 28);
+          const compatTexts = [
+            "서로 다른 결을 가지고 있어 처음엔 속도가 엇갈릴 수 있지만, 한 번 리듬이 맞으면 빈틈을 자연스럽게 메워 주는 조합이에요.",
+            "대화가 통하기 시작하면 시간 가는 줄 모르는 타입의 인연입니다. 감정 표현의 방식만 서로 존중하면 오래 이어질 힘이 충분해요.",
+            "비슷한 고집을 지닌 만큼 부딪힐 땐 정면충돌하기 쉽지만, 한 발만 양보하면 다시 빠르게 가까워지는 강한 끌림의 궁합입니다."
+          ];
+          compatBlock = {
+            title: "상대방과의 궁합 (" + p.ganji + "년생 · " + p.zodiac + "띠 · " + p.element + ")",
+            score: score + "점",
+            text: compatTexts[pairSeed % compatTexts.length]
+          };
+        }
+
+        const blocks = [
+          {
+            title: "기본 기질 · 2027 정미년(丁未年) 상성",
+            text: EL_TRAIT[me.element] + "\n\n" + EL_2027[me.element]
+          },
+          { title: mainTitle, text: mainBody },
+          { title: "주목할 타이밍 & 조심할 점", text: "· 유리한 시기: " + bestTiming + "\n· 유의할 점: " + caution }
+        ];
+        if (compatBlock) {
+          blocks.splice(2, 0, {
+            title: compatBlock.title,
+            score: compatBlock.score,
+            text: compatBlock.text
+          });
+        }
+
+        const summaryLines = [
+          "[" + order.code + "] " + order.name + "님 · " + order.topic,
+          "· 기본: " + me.ganji + "년생 (" + me.zodiac + "띠 · " + me.element + ")",
+          "· 고민: " + order.concern,
+          "",
+          "[핵심 풀이]",
+          mainBody,
+          compatBlock ? ("\n[상대방 궁합 · " + compatBlock.score + "]\n" + compatBlock.text) : "",
+          "\n· 유리한 시기: " + bestTiming,
+          "· 유의할 점: " + caution,
+          "· 행운 포인트: 색 " + luckyColor + " / 숫자 " + luckyNum + " / 키워드 '" + luckyKey + "'",
+          "",
+          "※ 복채(자율 2,000원): " + KAKAOPAY_URL
+        ].filter((line) => line !== undefined);
+
+        return {
+          ganji: me.ganji,
+          zodiac: me.zodiac,
+          element: me.element,
+          blocks,
+          luckyColor,
+          luckyNum,
+          luckyKey,
+          copyText: summaryLines.join("\n")
+        };
+      }
+
+      function renderReading(r) {
+        const wrap = $("reading-output");
+        wrap.innerHTML = "";
+
+        const meta = document.createElement("div");
+        meta.className = "reading-meta";
+        [r.ganji + "년생", r.zodiac + "띠", r.element].forEach((t, idx) => {
+          const span = document.createElement("span");
+          span.className = "reading-tag" + (idx === 2 ? " rose" : "");
+          span.textContent = t;
+          meta.appendChild(span);
+        });
+        wrap.appendChild(meta);
+
+        r.blocks.forEach((b) => {
+          const div = document.createElement("div");
+          div.className = "reading-block";
+          const h3 = document.createElement("h3");
+          h3.textContent = b.title;
+          div.appendChild(h3);
+          if (b.score) {
+            const sc = document.createElement("div");
+            sc.className = "reading-score";
+            sc.textContent = "궁합 지수 " + b.score;
+            div.appendChild(sc);
+          }
+          const p = document.createElement("p");
+          p.textContent = b.text;
+          div.appendChild(p);
+          wrap.appendChild(div);
+        });
+
+        const lucky = document.createElement("div");
+        lucky.className = "reading-lucky";
+        [
+          ["행운의 색", r.luckyColor],
+          ["행운의 숫자", String(r.luckyNum)],
+          ["오늘의 키워드", r.luckyKey]
+        ].forEach(([lbl, val]) => {
+          const item = document.createElement("div");
+          item.className = "lucky-item";
+          const sp = document.createElement("span");
+          sp.textContent = lbl;
+          const st = document.createElement("strong");
+          st.textContent = val;
+          item.appendChild(sp);
+          item.appendChild(st);
+          lucky.appendChild(item);
+        });
+        wrap.appendChild(lucky);
+      }
 
       $("btn-copy-order").addEventListener("click", () => {
         copyOrder(false);
@@ -744,7 +1030,7 @@
         $("receipt-box").classList.remove("show");
         $("order-form").style.display = "block";
         $("copy-note").className = "copy-note";
-        $("copy-note").textContent = "아래 버튼으로 카카오페이 2,000원 송금을 완료해 주세요.";
+        $("copy-note").textContent = "풀이가 마음에 드셨다면 아래 카카오페이 버튼으로 복채 2,000원을 보내주세요!";
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 

@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2,000원 연애·재결합·운세점</title>
+  <meta name="description" content="2,000원에 연애운·재결합운·2027 정미년 신년운세를 1:1로 꼼꼼하게 정리해 드리는 운세점. 주문서 작성 후 오픈채팅으로 접수해 주세요." />
+  <meta name="theme-color" content="#141026" />
+  <meta property="og:title" content="2,000원 연애·재결합·운세점" />
+  <meta property="og:description" content="한 줄 컷 말고, 상황 맞춰 꼼꼼하게 정리해 드리는 1:1 풀이 · 전 항목 2,000원" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141026'/%3E%3Cpath d='M36 13C25.5 13 17 21.5 17 32C17 42.5 25.5 51 36 51C38.9 51 41.6 50.4 44.1 49.3C35.1 47.6 28.3 39.6 28.3 30C28.3 21.5 33.6 14.3 41 11.6C39.5 12.6 37.8 13 36 13Z' fill='%23E9C97E'/%3E%3Cpath d='M45 19L46.3 22.7L50 24L46.3 25.3L45 29L43.7 25.3L40 24L43.7 22.7L45 19Z' fill='%23E28B9A'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Hahmlet (display) + Pretendard (body) via CDN, with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    :root {
+      --bg: #141026;
+      --bg-2: #1E1838;
+      --surface: rgba(34, 27, 60, 0.92);
+      --surface-soft: rgba(46, 37, 79, 0.65);
+      --line: rgba(233, 201, 126, 0.24);
+      --line-strong: rgba(233, 201, 126, 0.52);
+      --gold: #E9C97E;
+      --gold-dim: #BFA05E;
+      --rose: #E28B9A;
+      --mint: #8FD4B6;
+      --text: #FAF5E8;
+      --muted: #B9B1CE;
+      --radius: 16px;
+      --font-display: 'Hahmlet', 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
+      --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(226, 139, 154, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(233, 201, 126, 0.15), transparent 40%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100dvh;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 16px calc(44px + env(safe-area-inset-bottom));
+    }
+
+    /* Header crest */
+    .hero {
+      text-align: center;
+      padding: 18px 12px 6px;
+      position: relative;
+    }
+    .crest {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 5.6vw, 31px);
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .price-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(233, 201, 126, 0.12);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* How it works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 18px 0 16px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 11px 10px 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .step b {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .step b .n {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(233, 201, 126, 0.18);
+      color: var(--gold);
+      font-size: 11px;
+    }
+    @media (max-width: 400px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+
+    /* Cards / velvet boxes */
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .box-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--gold);
+    }
+
+    /* Topic selection chips */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 380px) {
+      .chip-grid { grid-template-columns: 1fr; }
+    }
+    .chip {
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .chip.selected {
+      border-color: var(--rose);
+      background: rgba(226, 139, 154, 0.2);
+      color: #FFE9EE;
+    }
+    .chip:active { transform: scale(0.98); }
+
+    /* Form controls */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    label, .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #17132B;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px; /* 16px keeps iOS from zooming on focus */
+      outline: none;
+      color-scheme: dark;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(185, 177, 206, 0.55); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 430px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .seg button {
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #17132B;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button.selected {
+      border-color: var(--gold);
+      background: rgba(233, 201, 126, 0.16);
+      color: var(--gold);
+    }
+
+    .partner-wrap {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+    .partner-wrap.open { display: block; }
+    .partner-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .bank-box {
+      background: rgba(233, 201, 126, 0.08);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F0D48C 0%, #D9AE57 100%);
+      color: #19132E;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn-primary:active { transform: scale(0.985); filter: brightness(0.96); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-ghost:active { transform: scale(0.97); }
+    .btn-rose {
+      color: #19132E;
+      background: var(--rose);
+      border-color: transparent;
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+
+    /* Receipt card */
+    .receipt {
+      display: none;
+      border: 1px solid var(--mint);
+      background: rgba(143, 212, 182, 0.1);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .receipt.show { display: block; }
+    .receipt h2 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      margin: 0 0 8px;
+      color: var(--mint);
+    }
+    .receipt p { margin: 4px 0; font-size: 14px; }
+    .receipt-code {
+      display: inline-block;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      background: rgba(20, 16, 38, 0.65);
+      border: 1px solid rgba(143, 212, 182, 0.4);
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: var(--mint);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+    .receipt-text {
+      width: 100%;
+      min-height: 0;
+      height: 168px;
+      margin: 12px 0 0;
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(143, 212, 182, 0.3);
+      background: #17132B;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      resize: vertical;
+    }
+    .receipt-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .copy-note {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: rgba(20, 16, 38, 0.55);
+      border-radius: 11px;
+      padding: 10px 12px;
+      line-height: 1.55;
+    }
+    .copy-note.ok { border: 1px solid rgba(143, 212, 182, 0.4); }
+    .copy-note.warn { border: 1px solid rgba(233, 201, 126, 0.45); }
+    .openchat-notice {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .receipt-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px !important;
+    }
+    .receipt-sub strong { color: var(--gold); }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #FAF5E8;
+      color: #19132E;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 99;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <svg class="crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" stroke="#E9C97E" stroke-opacity="0.38" stroke-width="1.2"/>
+        <path d="M36 14C26.06 14 18 22.06 18 32C18 41.94 26.06 50 36 50C38.68 50 41.22 49.41 43.5 48.36C34.97 46.79 28.5 39.31 28.5 30.3C28.5 22.4 33.47 15.66 40.46 13.06C39.04 12.82 37.54 14 36 14Z" fill="#E9C97E" fill-opacity="0.92"/>
+        <path d="M44 19L45.3 22.7L49 24L45.3 25.3L44 29L42.7 25.3L39 24L42.7 22.7L44 19Z" fill="#E28B9A"/>
+        <circle cx="48" cy="37" r="2" fill="#E9C97E"/>
+      </svg>
+      <h1>2,000원 연애·재결합·운세점</h1>
+      <p class="subtitle">한 줄 컷 말고, 상황 맞춰 꼼꼼하게 정리해 드리는 1:1 풀이</p>
+      <div class="price-badge">전 항목 2,000원 · 비밀 보장 · 빠른 회신</div>
+    </header>
+
+    <div class="steps" aria-label="이용 방법">
+      <div class="step"><b><span class="n">1</span>주문서 작성</b>아래 항목과 정보를 입력해 주세요.</div>
+      <div class="step"><b><span class="n">2</span>주문 내용 복사</b>접수 번호가 담긴 주문 내용을 복사해요.</div>
+      <div class="step"><b><span class="n">3</span>오픈채팅으로 전송</b>복사한 내용을 붙여넣어 보내면 입금 계좌를 1:1로 안내해 드려요.</div>
+    </div>
+
+    <section class="receipt" id="receipt-box" aria-live="polite">
+      <h2>주문서가 준비됐어요</h2>
+      <p>접수 번호 <span class="receipt-code" id="rcp-code">-</span></p>
+      <p id="rcp-summary"></p>
+      <textarea class="receipt-text" id="rcp-text" readonly aria-label="주문 요약 내용"></textarea>
+      <p class="copy-note" id="copy-note">주문 내용을 복사한 뒤 오픈채팅방에 붙여넣어 보내주세요.</p>
+      <div class="receipt-actions">
+        <button type="button" class="btn-primary" id="btn-copy-order">주문 내용 복사하기</button>
+        <a class="btn-ghost btn-rose" id="btn-openchat" href="#" target="_blank" rel="noopener" hidden>오픈채팅방으로 이동</a>
+        <button type="button" class="btn-ghost" id="btn-new-order">처음부터 다시 작성</button>
+      </div>
+      <p class="openchat-notice" id="openchat-notice">오픈채팅방에 복사한 주문 내용을 붙여넣어 보내주시면, 1:1로 입금 계좌를 안내해 드려요.</p>
+      <p class="receipt-sub">오픈채팅에서 입금 계좌를 안내받은 뒤 <strong>2,000원</strong>을 입금해 주시면, 확인 후 순서대로 1:1 풀이를 보내드립니다.</p>
+    </section>
+
+    <form id="order-form" novalidate>
+      <div class="box">
+        <div class="box-title">1. 궁금한 항목 선택</div>
+        <div class="chip-grid" id="topic-grid" role="group" aria-label="운세 항목">
+          <button type="button" class="chip selected" data-topic="연애운 (썸·진행)" aria-pressed="true">연애운 (썸·진행)</button>
+          <button type="button" class="chip" data-topic="재결합운 · 속마음" aria-pressed="false">재결합운 · 속마음</button>
+          <button type="button" class="chip" data-topic="2027 정미년 신년운세" aria-pressed="false">2027 정미년 신년운세</button>
+          <button type="button" class="chip" data-topic="금전 · 진로 · 기타" aria-pressed="false">금전 · 진로 · 기타</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">2. 정보 입력</div>
+        <div class="row-2">
+          <div class="field">
+            <label for="f-name">닉네임</label>
+            <input id="f-name" type="text" placeholder="예: 민지" autocomplete="nickname" required />
+          </div>
+          <div class="field">
+            <span class="label">성별</span>
+            <div class="seg" id="gender-seg" role="group" aria-label="성별">
+              <button type="button" class="selected" data-val="여성" aria-pressed="true">여성</button>
+              <button type="button" data-val="남성" aria-pressed="false">남성</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="f-birth">생년월일</label>
+            <input id="f-birth" type="date" required />
+          </div>
+          <div class="field">
+            <span class="label">양력 / 음력</span>
+            <div class="seg" id="cal-seg" role="group" aria-label="양력 음력">
+              <button type="button" class="selected" data-val="양력" aria-pressed="true">양력</button>
+              <button type="button" data-val="음력" aria-pressed="false">음력</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-birthtime">태어난 시간 (선택 · 모르면 비워두세요)</label>
+          <input id="f-birthtime" type="time" />
+        </div>
+
+        <div class="partner-wrap open" id="partner-wrap">
+          <p class="partner-hint">연애운 · 재결합운은 상대방 정보가 있으면 더 구체적으로 봐드려요. (선택)</p>
+          <div class="row-2">
+            <div class="field">
+              <label for="f-pbirth">상대방 생년월일 (선택)</label>
+              <input id="f-pbirth" type="date" />
+            </div>
+            <div class="field">
+              <label for="f-pmeta">상대방 성별 / 양·음력 (선택)</label>
+              <input id="f-pmeta" type="text" placeholder="예: 남성 · 양력" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="f-concern">현재 상황 · 고민 (1~2줄)</label>
+          <textarea id="f-concern" placeholder="예: 3주 전 헤어졌는데 먼저 연락이 올지, 내년 초 흐름이 어떨지 궁금해요." required></textarea>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">3. 입금 안내 · 2,000원</div>
+        <div class="bank-box" id="bank-display">오픈채팅에서 1:1로 입금 계좌를 안내해 드립니다.</div>
+        <div class="field" style="margin-top:12px;">
+          <label for="f-depositor">입금자명</label>
+          <input id="f-depositor" type="text" placeholder="예: 김민지 / 오픈채팅 닉네임" required />
+        </div>
+        <button type="submit" class="btn-primary">주문서 만들기 (2,000원)</button>
+        <p class="disclaimer">
+          ※ 본 풀이는 사주·명리 기반의 참고·재미용 콘텐츠이며, 의료·법률·투자 등 전문 자문을 대체하지 않습니다. 풀이 발송 후에는 단순 변심 환불이 어렵습니다.
+        </p>
+      </div>
+    </form>
+
+    <footer class="footer">
+      2,000원 연애·재결합·운세점 · 1:1 비밀 상담<br />
+      문의와 접수는 오픈채팅에서 받고 있어요.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ▼ 오픈채팅방 주소를 따옴표 안에 넣으면 '오픈채팅방으로 이동' 버튼이 자동으로 나타납니다. (예: "https://open.kakao.com/o/xxxxxxxx")
+    const OPENCHAT_URL = "";
+
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const toastEl = $("toast");
+      let toastTimer = null;
+
+      let selectedTopic = "연애운 (썸·진행)";
+      let selectedGender = "여성";
+      let selectedCal = "양력";
+      let currentOrderText = "";
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      // Topic chips
+      $("topic-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        selectedTopic = btn.dataset.topic;
+        $("topic-grid").querySelectorAll(".chip").forEach((c) => {
+          const on = c === btn;
+          c.classList.toggle("selected", on);
+          c.setAttribute("aria-pressed", String(on));
+        });
+        const showPartner = selectedTopic.indexOf("연애운") === 0 || selectedTopic.indexOf("재결합운") === 0;
+        $("partner-wrap").classList.toggle("open", showPartner);
+      });
+
+      // Segmented toggles
+      function bindSeg(id, onPick) {
+        const wrap = $(id);
+        wrap.addEventListener("click", (e) => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          wrap.querySelectorAll("button").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("selected", on);
+            b.setAttribute("aria-pressed", String(on));
+          });
+          onPick(btn.dataset.val);
+        });
+      }
+      bindSeg("gender-seg", (v) => { selectedGender = v; });
+      bindSeg("cal-seg", (v) => { selectedCal = v; });
+
+      // Order code: F + 5 digits
+      function makeOrderCode() {
+        let n = "";
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          n = String(10000 + (buf[0] % 90000));
+        } else {
+          n = String(10000 + Math.floor(Math.random() * 90000));
+        }
+        return "F" + n;
+      }
+
+      function formatOrderText(o) {
+        const lines = [
+          "[주문번호 " + o.code + "] " + o.topic + " (2,000원)",
+          "· 닉네임 / 성별: " + o.name + " / " + o.gender,
+          "· 생년월일: " + o.birth + " (" + o.cal + ")" + (o.birthTime ? " · 태어난 시간 " + o.birthTime : " · 태어난 시간 모름")
+        ];
+        if (o.partnerBirth || o.partnerMeta) {
+          const p = [o.partnerBirth || "생년월일 미입력", o.partnerMeta].filter(Boolean).join(" · ");
+          lines.push("· 상대방: " + p);
+        }
+        lines.push("· 입금자명: " + o.depositor);
+        lines.push("· 상황 / 고민: " + o.concern);
+        return lines.join("\n");
+      }
+
+      function legacyCopy(str) {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, str.length);
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+        ta.remove();
+        return ok;
+      }
+
+      function applyCopyState(ok, silent) {
+        const note = $("copy-note");
+        if (ok) {
+          note.className = "copy-note ok";
+          note.textContent = OPENCHAT_URL
+            ? "주문 내용이 복사됐어요. 아래 '오픈채팅방으로 이동'을 눌러 붙여넣어 보내주세요."
+            : "주문 내용이 복사됐어요. 오픈채팅방에 붙여넣어 보내주세요.";
+          if (!silent) toast("주문 내용을 복사했어요");
+        } else {
+          note.className = "copy-note warn";
+          note.textContent = "자동 복사가 되지 않았어요. 아래 주문 내용을 길게 눌러 전체 선택 · 복사하거나 '주문 내용 복사하기' 버튼을 눌러 주세요.";
+          if (!silent) toast("복사 버튼을 다시 눌러 주세요");
+        }
+      }
+
+      async function copyOrder(silent) {
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(currentOrderText);
+            ok = true;
+          }
+        } catch (_) {
+          ok = false;
+        }
+        if (!ok) ok = legacyCopy(currentOrderText);
+        applyCopyState(ok, silent);
+        return ok;
+      }
+
+      // Submit → build receipt
+      $("order-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nameEl = $("f-name");
+        const birthEl = $("f-birth");
+        const concernEl = $("f-concern");
+        const depEl = $("f-depositor");
+
+        if (!nameEl.value.trim()) { nameEl.focus(); toast("닉네임을 입력해 주세요"); return; }
+        if (!birthEl.value) { birthEl.focus(); toast("생년월일을 선택해 주세요"); return; }
+        if (!concernEl.value.trim()) { concernEl.focus(); toast("현재 상황·고민을 적어 주세요"); return; }
+        if (!depEl.value.trim()) { depEl.focus(); toast("입금자명을 입력해 주세요"); return; }
+
+        const showPartner = $("partner-wrap").classList.contains("open");
+        const order = {
+          code: makeOrderCode(),
+          topic: selectedTopic,
+          name: nameEl.value.trim(),
+          gender: selectedGender,
+          birth: birthEl.value,
+          cal: selectedCal,
+          birthTime: $("f-birthtime").value || "",
+          partnerBirth: showPartner ? ($("f-pbirth").value || "") : "",
+          partnerMeta: showPartner ? $("f-pmeta").value.trim() : "",
+          concern: concernEl.value.trim(),
+          depositor: depEl.value.trim()
+        };
+
+        currentOrderText = formatOrderText(order);
+
+        $("rcp-code").textContent = order.code;
+        $("rcp-summary").textContent = order.name + "님 · " + order.topic + " · 입금자명 " + order.depositor;
+        $("rcp-text").value = currentOrderText;
+
+        $("receipt-box").classList.add("show");
+        $("order-form").style.display = "none";
+
+        if (OPENCHAT_URL) {
+          $("btn-openchat").href = OPENCHAT_URL;
+          $("btn-openchat").hidden = false;
+          $("openchat-notice").textContent = "'오픈채팅방으로 이동'을 누른 뒤 복사한 주문 내용을 붙여넣어 보내주세요.";
+        } else {
+          $("btn-openchat").hidden = true;
+          $("openchat-notice").textContent = "지금은 오픈채팅 링크가 아직 연결 전이에요. 위에서 복사한 주문 내용을 오픈채팅방에 붙여넣어 보내주시면, 1:1로 입금 계좌를 안내해 드려요.";
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // Try to copy automatically (still triggered by the submit tap)
+        await copyOrder(true);
+      });
+
+      $("btn-copy-order").addEventListener("click", () => {
+        copyOrder(false);
+      });
+
+      $("btn-new-order").addEventListener("click", () => {
+        $("order-form").reset();
+        // reset segmented/toggle UI back to defaults
+        selectedTopic = "연애운 (썸·진행)";
+        selectedGender = "여성";
+        selectedCal = "양력";
+        $("topic-grid").querySelectorAll(".chip").forEach((c, i) => {
+          const on = i === 0;
+          c.classList.toggle("selected", on);
+          c.setAttribute("aria-pressed", String(on));
+        });
+        ["gender-seg", "cal-seg"].forEach((id) => {
+          $(id).querySelectorAll("button").forEach((b, i) => {
+            const on = i === 0;
+            b.classList.toggle("selected", on);
+            b.setAttribute("aria-pressed", String(on));
+          });
+        });
+        $("partner-wrap").classList.add("open");
+        $("receipt-box").classList.remove("show");
+        $("order-form").style.display = "block";
+        $("copy-note").className = "copy-note";
+        $("copy-note").textContent = "주문 내용을 복사한 뒤 오픈채팅방에 붙여넣어 보내주세요.";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Set up OpenChat link if configured
+      if (OPENCHAT_URL) {
+        $("btn-openchat").href = OPENCHAT_URL;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -148,6 +148,7 @@
       border-radius: var(--radius);
       padding: 18px 16px;
       margin-bottom: 13px;
+      overflow: hidden;
     }
     .box-title {
       font-family: var(--font-display);
@@ -253,7 +254,7 @@
     .tarot-pick-note strong { color: var(--gold); }
 
     /* Form controls */
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 12px; min-width: 0; }
     .field:last-child { margin-bottom: 0; }
     label, .label {
       display: block;
@@ -266,7 +267,10 @@
     input[type="date"],
     input[type="time"],
     textarea {
+      display: block;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       min-height: 46px;
       padding: 10px 12px;
       border-radius: 11px;
@@ -277,6 +281,8 @@
       font-size: 16px;
       outline: none;
       color-scheme: dark;
+      -webkit-appearance: none;
+      appearance: none;
     }
     input::placeholder, textarea::placeholder { color: rgba(185, 177, 206, 0.55); }
     input:focus, textarea:focus { border-color: var(--gold); }
@@ -574,13 +580,13 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(16px);
+      top: calc(12px + env(safe-area-inset-top));
+      transform: translateX(-50%) translateY(-14px);
       background: #FAF5E8;
       color: #19132E;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
@@ -588,6 +594,7 @@
       z-index: 99;
       max-width: calc(100vw - 32px);
       text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
@@ -867,8 +874,8 @@
       const COLORS = ["딥 와인", "샴페인 골드", "네이비 블루", "세이지 그린", "아이보리", "더스티 로즈"];
       const KEYWORDS = ["기다림보다 리듬", "솔직한 한 문장", "적당한 거리두기", "먼저 웃는 여유", "작은 약속 지키기", "속도 조절"];
 
-      function makeOrderCode() {
-        const n = 10000 + Math.floor(Math.random() * 90000);
+      function makeOrderCode(seedVal) {
+        const n = 10000 + (Math.abs(seedVal) % 90000);
         return "V" + n;
       }
 
@@ -991,7 +998,7 @@
           "9~10월 (오해가 풀리고 균형을 되찾는 시기)",
           "11~12월 (다음 해까지 이어질 인연이 굳어지는 시기)"
         ];
-        const bestTiming = timingMonths[(seed >> 7) % timingMonths.length];
+        const bestTiming = timingMonths[hashStr(seedKey + "|timing|" + me.m + "-" + me.d) % timingMonths.length];
         const concernAnswer = analyzeConcern(order.concern, order.name, bestTiming);
 
         let mainTitle = "핵심 풀이";
@@ -1085,7 +1092,7 @@
           "※ 자율 복채(2,000원): " + KAKAOPAY_URL
         ].filter(Boolean);
 
-        return { ganji: me.ganji, zodiac: me.zodiac, element: me.element, cards, blocks, luckyColor, luckyNum, luckyKey, copyText: copyLines.join("\n") };
+        return { code: makeOrderCode(seed), ganji: me.ganji, zodiac: me.zodiac, element: me.element, cards, blocks, luckyColor, luckyNum, luckyKey, copyText: copyLines.join("\n") };
       }
 
       function renderReading(r) {
@@ -1165,7 +1172,7 @@
         }
         const slots = pickedSlots.length === 3 ? pickedSlots.slice() : [0, 2, 4];
         const order = {
-          code: makeOrderCode(),
+          code: "",
           topic: selectedTopic,
           name: $("f-name").value.trim(),
           gender: selectedGender,
@@ -1178,6 +1185,8 @@
           slots
         };
         const reading = generateReading(order);
+        order.code = reading.code;
+        reading.copyText = reading.copyText.replace("[] ", "[" + order.code + "] ");
         renderReading(reading);
         currentOrderText = reading.copyText;
 
@@ -1189,7 +1198,6 @@
         $("order-form").style.display = "none";
         $("receipt-box").classList.add("show");
         window.scrollTo({ top: 0, behavior: "smooth" });
-        toast("타로 3장과 풀이가 열렸어요 ✨");
       });
 
       $("btn-copy-order").addEventListener("click", async () => {

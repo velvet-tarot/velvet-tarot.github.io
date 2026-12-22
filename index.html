@@ -503,6 +503,38 @@
       font-weight: 700;
       margin-bottom: 6px;
     }
+    .tip-inline {
+      background: linear-gradient(135deg, rgba(233, 201, 126, 0.14), rgba(226, 139, 154, 0.10));
+      border: 1px solid rgba(233, 201, 126, 0.42);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tip-inline-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+      flex: 1 1 200px;
+    }
+    .tip-inline-text strong { color: var(--gold); }
+    .tip-inline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #F0D48C 0%, #D9B462 100%);
+      color: #19132E;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(233, 201, 126, 0.25);
+    }
   </style>
 </head>
 <body>
@@ -533,9 +565,9 @@
       <div class="reading-wrap" id="reading-output"></div>
 
       <textarea class="receipt-text" id="rcp-text" readonly aria-label="풀이 요약 내용" style="min-height:110px;"></textarea>
-      <p class="copy-note" id="copy-note">풀이가 마음에 드셨다면 아래 카카오페이 버튼으로 복채 2,000원을 보내주세요!</p>
+      <p class="copy-note" id="copy-note">광고 없는 무료 풀이예요 · 도움이 되셨다면 작은 복채(2,000원) 남기고 좋은 기운 챙겨가세요 ✨</p>
       <div class="receipt-actions">
-        <a class="btn-primary" id="btn-kakaopay" href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">카카오페이로 복채 2,000원 보내기</a>
+        <a class="btn-primary" id="btn-kakaopay" href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(233,201,126,0.28);">✨ 좋은 기운 챙기고 복채 2,000원 남기기</a>
         <button type="button" class="btn-ghost btn-rose" id="btn-copy-order">풀이 내용 복사하기</button>
         <button type="button" class="btn-ghost" id="btn-new-order">다른 고민 다시 보기</button>
       </div>
@@ -966,7 +998,7 @@
         });
         wrap.appendChild(meta);
 
-        r.blocks.forEach((b) => {
+        r.blocks.forEach((b, idx) => {
           const div = document.createElement("div");
           div.className = "reading-block";
           const h3 = document.createElement("h3");
@@ -982,6 +1014,24 @@
           p.textContent = b.text;
           div.appendChild(p);
           wrap.appendChild(div);
+
+          // Place gentle inline tip banner right after core reading / compatibility
+          if (idx === (r.blocks.length >= 4 ? 2 : 1)) {
+            const tip = document.createElement("div");
+            tip.className = "tip-inline";
+            const txt = document.createElement("div");
+            txt.className = "tip-inline-text";
+            txt.innerHTML = "<strong>광고 없는 무료 풀이</strong>가 와닿았다면?<br />작은 복채(2,000원) 남기고 오늘 좋은 기운 챙겨가세요 ✨";
+            const a = document.createElement("a");
+            a.className = "tip-inline-btn";
+            a.href = KAKAOPAY_URL;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = "복채 2,000원 →";
+            tip.appendChild(txt);
+            tip.appendChild(a);
+            wrap.appendChild(tip);
+          }
         });
 
         const lucky = document.createElement("div");
@@ -1030,7 +1080,7 @@
         $("receipt-box").classList.remove("show");
         $("order-form").style.display = "block";
         $("copy-note").className = "copy-note";
-        $("copy-note").textContent = "풀이가 마음에 드셨다면 아래 카카오페이 버튼으로 복채 2,000원을 보내주세요!";
+        $("copy-note").textContent = "광고 없는 무료 풀이예요 · 도움이 되셨다면 작은 복채(2,000원) 남기고 좋은 기운 챙겨가세요 ✨";
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 

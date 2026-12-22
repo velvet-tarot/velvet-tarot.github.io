@@ -583,6 +583,7 @@
           <button type="button" class="chip" data-topic="재결합운 · 속마음" aria-pressed="false">재결합운 · 속마음</button>
           <button type="button" class="chip" data-topic="2027 정미년 신년운세" aria-pressed="false">2027 정미년 신년운세</button>
           <button type="button" class="chip" data-topic="금전 · 진로 · 기타" aria-pressed="false">금전 · 진로 · 기타</button>
+          <button type="button" class="chip" data-topic="오늘의 일일운세" aria-pressed="false" style="grid-column:1 / -1;">📅 오늘의 일일운세 (매일 자동 갱신)</button>
         </div>
       </div>
 
@@ -877,7 +878,13 @@
 
       function generateReading(order) {
         const me = getGanjiInfo(order.birth);
-        const seed = hashStr(order.birth + "|" + order.topic + "|" + order.gender + "|" + (order.birthTime || "") + "|" + (order.partnerBirth || ""));
+        const now = new Date();
+        const todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+        const isDaily = order.topic.includes("일일운세");
+        const seedKey = isDaily
+          ? (order.birth + "|daily|" + todayStr + "|" + order.gender)
+          : (order.birth + "|" + order.topic + "|" + order.gender + "|" + (order.birthTime || "") + "|" + (order.partnerBirth || ""));
+        const seed = hashStr(seedKey);
         const luckyColor = COLORS[seed % COLORS.length];
         const luckyNum = ((seed >> 3) % 9) + 1;
         const luckyKey = KEYWORDS[(seed >> 5) % KEYWORDS.length];
@@ -909,6 +916,25 @@
             "매력이 자연스럽게 드러나는 시기라 관심의 폭은 넓어지는 편입니다. 다만 여러 갈래에 에너지를 나누기보다, 대화할 때 숨이 편한 한 사람에게 집중할수록 만족도가 훨씬 커져요."
           ];
           mainBody = opts[seed % opts.length];
+        } else if (order.topic.includes("일일운세")) {
+          const totalScore = 70 + (seed % 29);
+          const lovePool = [
+            "가벼운 안부나 웃음 한 번이 분위기를 부드럽게 풀어 줘요. 먼저 말 걸기 좋은 날입니다.",
+            "상대의 반응에 일희일비하기보다 내 여유로운 속도를 지키면 오히려 관심이 따라옵니다.",
+            "오랜만에 떠오르는 사람이나 지나친 인연에게서 반가운 소식이 닿기 쉬운 흐름이에요."
+          ];
+          const moneyPool = [
+            "작은 지출만 한 번 더 점검해도 하루가 훨씬 가벼워져요. 충동 결제만 잠시 미루세요.",
+            "미뤄 두었던 할 일이나 정리를 끝내면 생각보다 빠르게 마음이 개운해집니다.",
+            "혼자 끙끙대던 일에 주변의 짧은 조언이 뜻밖의 실마리가 되는 날이에요."
+          ];
+          const timePool = ["오전 9~11시", "오후 1~3시", "오후 5~7시", "밤 9~11시"];
+          mainTitle = "📅 " + todayStr + " 오늘의 일일운세 (종합 " + totalScore + "점)";
+          mainBody =
+            "· 연애·대인: " + lovePool[seed % lovePool.length] + "\n" +
+            "· 금전·할 일: " + moneyPool[(seed >> 2) % moneyPool.length] + "\n" +
+            "· 오늘의 황금 시간대: " + timePool[(seed >> 4) % timePool.length] + "\n\n" +
+            "내일이 되면 날짜에 맞춰 새로운 운세로 자동 업데이트돼요!";
         } else if (order.topic.includes("2027")) {
           mainTitle = "2027년 정미년(丁未年) 전체 흐름";
           mainBody = "상반기는 그동안 쌓인 피로를 털어 내고 내 기준을 다시 세우는 정비 구간입니다. 억지로 속도를 올리기보다 작은 성취를 꾸준히 쌓는 편이 훨씬 크게 돌아옵니다.\n\n하반기로 갈수록 새로운 제안이나 사람 덕을 보는 흐름이 살아나요. 특히 " + bestTiming + " 무렵의 선택이 2027년 전체의 만족도를 좌우합니다.";

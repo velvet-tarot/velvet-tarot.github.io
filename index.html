@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>2,000원 연애·재결합·운세점</title>
-  <meta name="description" content="2,000원에 연애운·재결합운·2027 정미년 신년운세를 1:1로 꼼꼼하게 정리해 드리는 운세점. 주문서 작성 후 카카오페이로 간편하게 송금해 주세요." />
+  <title>벨벳타로 · 무료 연애·재결합·운세점</title>
+  <meta name="description" content="생년월일과 타로 3장으로 바로 확인하는 무료 연애운·재결합운·2027 정미년 운세·오늘의 일일운세. 광고 없는 무료 풀이 · 자율 복채." />
   <meta name="theme-color" content="#141026" />
-  <meta property="og:title" content="2,000원 연애·재결합·운세점" />
-  <meta property="og:description" content="한 줄 컷 말고, 상황 맞춰 꼼꼼하게 정리해 드리는 1:1 풀이 · 전 항목 2,000원" />
+  <meta property="og:title" content="벨벳타로 · 무료 연애·재결합·운세점" />
+  <meta property="og:description" content="생년월일만 넣고 3초 만에 확인 · 타로 3장 + 사주 오행 무료 풀이" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141026'/%3E%3Cpath d='M36 13C25.5 13 17 21.5 17 32C17 42.5 25.5 51 36 51C38.9 51 41.6 50.4 44.1 49.3C35.1 47.6 28.3 39.6 28.3 30C28.3 21.5 33.6 14.3 41 11.6C39.5 12.6 37.8 13 36 13Z' fill='%23E9C97E'/%3E%3Cpath d='M45 19L46.3 22.7L50 24L46.3 25.3L45 29L43.7 25.3L40 24L43.7 22.7L45 19Z' fill='%23E28B9A'/%3E%3C/svg%3E" />
 
-  <!-- Fonts: Hahmlet (display) + Pretendard (body) via CDN, with system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet" />
@@ -20,13 +19,11 @@
   <style>
     :root {
       --bg: #141026;
-      --bg-2: #1E1838;
       --surface: rgba(34, 27, 60, 0.92);
-      --surface-soft: rgba(46, 37, 79, 0.65);
+      --surface-soft: rgba(46, 37, 79, 0.62);
       --line: rgba(233, 201, 126, 0.24);
       --line-strong: rgba(233, 201, 126, 0.52);
       --gold: #E9C97E;
-      --gold-dim: #BFA05E;
       --rose: #E28B9A;
       --mint: #8FD4B6;
       --text: #FAF5E8;
@@ -54,26 +51,25 @@
     }
 
     .wrap {
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 20px 16px calc(44px + env(safe-area-inset-bottom));
+      padding: 18px 16px calc(48px + env(safe-area-inset-bottom));
     }
 
-    /* Header crest */
+    /* Hero */
     .hero {
       text-align: center;
-      padding: 18px 12px 6px;
-      position: relative;
+      padding: 16px 10px 8px;
     }
     .crest {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       margin: 0 auto 10px;
       display: block;
     }
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(24px, 5.6vw, 31px);
+      font-size: clamp(23px, 5.6vw, 30px);
       font-weight: 700;
       margin: 0 0 6px;
       letter-spacing: -0.02em;
@@ -94,66 +90,84 @@
       border: 1px solid var(--line-strong);
       background: rgba(233, 201, 126, 0.12);
       color: var(--gold);
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    /* How it works */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 18px 0 16px;
-    }
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 11px 10px 10px;
       font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .step b {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--gold);
-      margin-bottom: 4px;
       font-weight: 700;
     }
-    .step b .n {
-      display: inline-grid;
-      place-items: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: rgba(233, 201, 126, 0.18);
-      color: var(--gold);
-      font-size: 11px;
+
+    /* Sample preview card */
+    .sample-card {
+      margin: 16px 0 14px;
+      background: linear-gradient(135deg, rgba(46, 37, 79, 0.72), rgba(24, 19, 44, 0.9));
+      border: 1px solid rgba(233, 201, 126, 0.34);
+      border-radius: var(--radius);
+      padding: 14px 15px;
     }
-    @media (max-width: 400px) {
-      .steps { grid-template-columns: 1fr; }
+    .sample-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sample-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .sample-tags {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sample-mini-cards {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .sample-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(226, 139, 154, 0.16);
+      border: 1px solid rgba(226, 139, 154, 0.38);
+      color: #FFDCE2;
+    }
+    .sample-body {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.58;
+      color: rgba(250, 245, 232, 0.9);
     }
 
-    /* Cards / velvet boxes */
+    /* Cards / sections */
     .box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
     .box-title {
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
-      margin: 0 0 12px;
+      margin: 0 0 11px;
       color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .box-hint {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
     }
 
-    /* Topic selection chips */
+    /* Topic chips */
     .chip-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -163,27 +177,83 @@
       .chip-grid { grid-template-columns: 1fr; }
     }
     .chip {
-      min-height: 48px;
+      min-height: 46px;
       border: 1px solid var(--line);
       border-radius: 12px;
       background: var(--surface-soft);
       color: var(--text);
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       padding: 8px 10px;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .chip.selected {
       border-color: var(--rose);
       background: rgba(226, 139, 154, 0.2);
       color: #FFE9EE;
     }
-    .chip:active { transform: scale(0.98); }
+    .chip.full { grid-column: 1 / -1; }
+
+    /* Interactive 3-card tarot picker */
+    .tarot-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .tarot-pick-grid { gap: 6px; }
+    }
+    .tcard-btn {
+      position: relative;
+      aspect-ratio: 2 / 3.1;
+      border-radius: 10px;
+      border: 1.5px solid rgba(233, 201, 126, 0.34);
+      background:
+        repeating-linear-gradient(45deg, rgba(233, 201, 126, 0.08) 0 4px, transparent 4px 8px),
+        linear-gradient(160deg, #271F4A 0%, #16112C 100%);
+      color: var(--gold);
+      cursor: pointer;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .tcard-btn:hover { transform: translateY(-3px); }
+    .tcard-btn.picked {
+      transform: translateY(-7px);
+      border-color: var(--gold);
+      background:
+        radial-gradient(circle at 50% 40%, rgba(233, 201, 126, 0.32), rgba(226, 139, 154, 0.16) 55%, #1A1434 100%);
+      box-shadow: 0 6px 18px rgba(233, 201, 126, 0.28);
+    }
+    .tcard-btn .order-num {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #19132E;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: none;
+      place-items: center;
+    }
+    .tcard-btn.picked .order-num { display: grid; }
+    .tarot-pick-note {
+      margin: 9px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .tarot-pick-note strong { color: var(--gold); }
 
     /* Form controls */
-    .field { margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
     .field:last-child { margin-bottom: 0; }
     label, .label {
       display: block;
@@ -195,7 +265,6 @@
     input[type="text"],
     input[type="date"],
     input[type="time"],
-    select,
     textarea {
       width: 100%;
       min-height: 46px;
@@ -205,18 +274,13 @@
       background: #17132B;
       color: var(--text);
       font-family: var(--font-body);
-      font-size: 16px; /* 16px keeps iOS from zooming on focus */
+      font-size: 16px;
       outline: none;
       color-scheme: dark;
     }
     input::placeholder, textarea::placeholder { color: rgba(185, 177, 206, 0.55); }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-    }
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
+    input:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 82px; resize: vertical; }
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -231,13 +295,13 @@
       gap: 6px;
     }
     .seg button {
-      min-height: 46px;
+      min-height: 44px;
       border-radius: 11px;
       border: 1px solid var(--line);
       background: #17132B;
       color: var(--muted);
       font-family: var(--font-body);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -247,29 +311,36 @@
       color: var(--gold);
     }
 
-    .partner-wrap {
-      display: none;
+    /* Optional details accordion */
+    details.opt-details {
       margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
+      border: 1px dashed rgba(233, 201, 126, 0.34);
+      border-radius: 12px;
+      background: rgba(20, 16, 38, 0.45);
+      padding: 0 13px;
     }
-    .partner-wrap.open { display: block; }
-    .partner-hint {
+    details.opt-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 2px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.opt-details summary::-webkit-details-marker { display: none; }
+    details.opt-details summary::after {
+      content: "열기 ▾";
       font-size: 12px;
       color: var(--muted);
-      margin: 0 0 10px;
+      font-weight: 500;
     }
+    details.opt-details[open] summary::after { content: "접기 ▴"; }
+    .opt-body { padding: 4px 0 14px; }
 
-    .bank-box {
-      background: rgba(233, 201, 126, 0.08);
-      border: 1px solid var(--line-strong);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      color: var(--text);
-      white-space: pre-wrap;
-    }
-
+    /* Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -282,14 +353,13 @@
       color: #19132E;
       font-family: var(--font-body);
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 4px;
       text-decoration: none;
-      transition: transform 0.12s ease, filter 0.12s ease;
+      box-shadow: 0 6px 20px rgba(233, 201, 126, 0.24);
     }
-    .btn-primary:active { transform: scale(0.985); filter: brightness(0.96); }
-
+    .btn-primary:active { transform: scale(0.985); }
     .btn-ghost {
       display: inline-flex;
       align-items: center;
@@ -306,25 +376,21 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .btn-ghost:active { transform: scale(0.97); }
-    .btn-rose {
-      color: #19132E;
-      background: var(--rose);
-      border-color: transparent;
-    }
+    .btn-rose { color: #19132E; background: var(--rose); border-color: transparent; }
 
     .disclaimer {
       font-size: 12px;
       color: var(--muted);
       line-height: 1.55;
-      margin-top: 12px;
+      margin-top: 10px;
+      text-align: center;
     }
 
-    /* Receipt card */
+    /* Result / receipt */
     .receipt {
       display: none;
-      border: 1px solid var(--mint);
-      background: rgba(143, 212, 182, 0.1);
+      border: 1px solid rgba(233, 201, 126, 0.45);
+      background: rgba(30, 24, 54, 0.96);
       border-radius: var(--radius);
       padding: 18px 16px;
       margin-bottom: 14px;
@@ -332,117 +398,69 @@
     .receipt.show { display: block; }
     .receipt h2 {
       font-family: var(--font-display);
-      font-size: 19px;
-      margin: 0 0 8px;
-      color: var(--mint);
+      font-size: 20px;
+      margin: 0 0 6px;
+      color: var(--gold);
     }
-    .receipt p { margin: 4px 0; font-size: 14px; }
+    .receipt p { margin: 4px 0; font-size: 13.5px; }
     .receipt-code {
       display: inline-block;
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      background: rgba(20, 16, 38, 0.65);
-      border: 1px solid rgba(143, 212, 182, 0.4);
-      padding: 4px 10px;
-      border-radius: 8px;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      background: rgba(20, 16, 38, 0.7);
+      border: 1px solid rgba(143, 212, 182, 0.45);
+      padding: 2px 9px;
+      border-radius: 7px;
       color: var(--mint);
-      font-size: 14px;
-      letter-spacing: 0.04em;
+      font-size: 12.5px;
     }
-    .receipt-text {
-      width: 100%;
-      min-height: 0;
-      height: 168px;
-      margin: 12px 0 0;
-      padding: 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(143, 212, 182, 0.3);
-      background: #17132B;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 14px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      resize: vertical;
-    }
-    .receipt-actions {
+
+    /* Revealed 3 tarot cards */
+    .tarot-result-grid {
       display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
+      margin: 12px 0 4px;
     }
-    .copy-note {
-      margin-top: 10px;
+    @media (max-width: 440px) {
+      .tarot-result-grid { grid-template-columns: 1fr; }
+    }
+    .tarot-face {
+      background: linear-gradient(165deg, #271E47 0%, #16112C 100%);
+      border: 1px solid rgba(233, 201, 126, 0.48);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .tarot-pos {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+    .tarot-emoji { font-size: 24px; line-height: 1.2; margin-bottom: 4px; }
+    .tarot-name {
+      font-family: var(--font-display);
       font-size: 13.5px;
-      color: var(--text);
-      background: rgba(20, 16, 38, 0.55);
-      border-radius: 11px;
-      padding: 10px 12px;
-      line-height: 1.55;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 5px;
     }
-    .copy-note.ok { border: 1px solid rgba(143, 212, 182, 0.4); }
-    .copy-note.warn { border: 1px solid rgba(233, 201, 126, 0.45); }
-    .openchat-notice {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .receipt-sub {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 8px !important;
-    }
-    .receipt-sub strong { color: var(--gold); }
-
-    .footer {
-      text-align: center;
+    .tarot-meaning {
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 22px;
-      line-height: 1.6;
+      line-height: 1.48;
+      color: rgba(250, 245, 232, 0.9);
+      margin: 0;
     }
 
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(16px);
-      background: #FAF5E8;
-      color: #19132E;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 99;
-      max-width: calc(100vw - 32px);
-      text-align: center;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Instant reading card */
-    .reading-wrap {
-      margin: 14px 0 16px;
-      display: grid;
-      gap: 10px;
-    }
-    .reading-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
+    .reading-wrap { margin: 12px 0 14px; display: grid; gap: 10px; }
+    .reading-meta { display: flex; flex-wrap: wrap; gap: 6px; }
     .reading-tag {
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       background: rgba(233, 201, 126, 0.14);
-      border: 1px solid rgba(233, 201, 126, 0.42);
+      border: 1px solid rgba(233, 201, 126, 0.4);
       color: var(--gold);
     }
     .reading-tag.rose {
@@ -469,39 +487,13 @@
       margin: 0;
       white-space: pre-line;
     }
-    .reading-lucky {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 2px;
-    }
-    @media (max-width: 420px) {
-      .reading-lucky { grid-template-columns: 1fr; }
-    }
-    .lucky-item {
-      background: rgba(46, 37, 79, 0.55);
-      border: 1px solid rgba(233, 201, 126, 0.2);
-      border-radius: 10px;
-      padding: 9px 10px;
-      text-align: center;
-      font-size: 13px;
-    }
-    .lucky-item span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .lucky-item strong { color: var(--gold); }
     .reading-score {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-block;
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 15.5px;
       color: #FFD5DC;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .tip-inline {
       background: linear-gradient(135deg, rgba(233, 201, 126, 0.14), rgba(226, 139, 154, 0.10));
@@ -515,7 +507,7 @@
       flex-wrap: wrap;
     }
     .tip-inline-text {
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.5;
       color: var(--text);
       flex: 1 1 200px;
@@ -533,8 +525,71 @@
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(233, 201, 126, 0.25);
     }
+    .reading-lucky {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 420px) { .reading-lucky { grid-template-columns: 1fr; } }
+    .lucky-item {
+      background: rgba(46, 37, 79, 0.55);
+      border: 1px solid rgba(233, 201, 126, 0.2);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .lucky-item span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .lucky-item strong { color: var(--gold); }
+
+    .receipt-text {
+      width: 100%;
+      height: 130px;
+      margin: 10px 0 0;
+      padding: 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(233, 201, 126, 0.24);
+      background: #17132B;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      resize: vertical;
+    }
+    .receipt-actions { display: grid; gap: 8px; margin-top: 12px; }
+    .openchat-notice { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .receipt-sub { color: var(--muted); font-size: 12.5px; margin-top: 8px !important; text-align: center; }
+    .receipt-sub strong { color: var(--gold); }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #FAF5E8;
+      color: #19132E;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 99;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -546,119 +601,137 @@
         <path d="M44 19L45.3 22.7L49 24L45.3 25.3L44 29L42.7 25.3L39 24L42.7 22.7L44 19Z" fill="#E28B9A"/>
         <circle cx="48" cy="37" r="2" fill="#E9C97E"/>
       </svg>
-      <h1>2,000원 연애·재결합·운세점</h1>
-      <p class="subtitle">생년월일 입력 즉시 확인하는 60갑자·오행·2027 정미년 맞춤 풀이</p>
-      <div class="price-badge">즉시 결과 확인 · 복채 2,000원(자율) · 비밀 보장</div>
+      <h1>벨벳타로 · 무료 운세점</h1>
+      <p class="subtitle">타로 3장 뽑기 + 생년월일 사주·오행으로 3초 만에 확인</p>
+      <div class="price-badge">100% 무료 즉시 풀이 · 복채 2,000원(자율 후원)</div>
     </header>
 
-    <div class="steps" aria-label="이용 방법">
-      <div class="step"><b><span class="n">1</span>정보 입력</b>항목과 생년월일을 적어 주세요.</div>
-      <div class="step"><b><span class="n">2</span>즉시 풀이 확인</b>60갑자·오행·상대방 궁합이 바로 열려요.</div>
-      <div class="step"><b><span class="n">3</span>복채 2,000원</b>풀이가 마음에 드셨다면 카카오페이로 가볍게 응원해 주세요.</div>
-    </div>
+    <!-- Sample preview card -->
+    <section class="sample-card" id="sample-preview" aria-label="풀이 결과 예시 미리보기">
+      <div class="sample-head">
+        <span class="sample-label">✨ 실제 결과 예시 미리보기</span>
+        <span class="sample-tags">재결합운 · 98년생 예시</span>
+      </div>
+      <div class="sample-mini-cards">
+        <span class="sample-pill">과거 · 연인(The Lovers)</span>
+        <span class="sample-pill">현재 · 은둔자(The Hermit)</span>
+        <span class="sample-pill">조언 · 별(The Star)</span>
+      </div>
+      <p class="sample-body">
+        “마음이 완전히 떠난 흐름은 아니지만, 자존심과 피로가 겹쳐 서로 먼저 말 걸기를 망설이는 구간이에요. 짧은 안부 한 줄로 부담을 낮추면 3~4월 무렵 다시 대화가 트일 가능성이 높습니다.”
+      </p>
+    </section>
 
+    <!-- Result section -->
     <section class="receipt" id="receipt-box" aria-live="polite">
-      <h2>맞춤 풀이가 도착했어요</h2>
+      <h2>타로 & 사주 풀이가 열렸어요</h2>
       <p>접수 번호 <span class="receipt-code" id="rcp-code">-</span></p>
       <p id="rcp-summary"></p>
 
       <div class="reading-wrap" id="reading-output"></div>
 
-      <textarea class="receipt-text" id="rcp-text" readonly aria-label="풀이 요약 내용" style="min-height:110px;"></textarea>
-      <p class="copy-note" id="copy-note">광고 없는 무료 풀이예요 · 도움이 되셨다면 작은 복채(2,000원) 남기고 좋은 기운 챙겨가세요 ✨</p>
+      <textarea class="receipt-text" id="rcp-text" readonly aria-label="풀이 요약 내용"></textarea>
       <div class="receipt-actions">
-        <a class="btn-primary" id="btn-kakaopay" href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(233,201,126,0.28);">✨ 좋은 기운 챙기고 복채 2,000원 남기기</a>
+        <a class="btn-primary" id="btn-kakaopay" href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener">✨ 좋았다면 복채 2,000원 남기기 (자율)</a>
         <button type="button" class="btn-ghost btn-rose" id="btn-copy-order">풀이 내용 복사하기</button>
-        <button type="button" class="btn-ghost" id="btn-new-order">다른 고민 다시 보기</button>
+        <button type="button" class="btn-ghost" id="btn-new-order">다시 뽑기</button>
       </div>
-      <p class="openchat-notice" id="openchat-notice">※ 본 풀이는 생년월일 기반 명리(60갑자·오행·띠 상성) 참고·재미용 해석이며, 의료·법률·투자 등 전문 자문을 대체하지 않습니다.</p>
-      <p class="receipt-sub">계좌번호 노출 없이 <strong>카카오페이</strong>로 가볍게 복채를 남길 수 있어요.</p>
+      <p class="openchat-notice">※ 본 풀이는 타로 아케타이프와 생년월일 명리(60갑자·오행·띠 상성) 기반의 참고·재미용 해석이며, 의료·법률·투자 등 전문 자문을 대체하지 않습니다.</p>
+      <p class="receipt-sub">계좌번호 노출 없이 <strong>카카오페이</strong>로 가볍게 자율 복채를 남길 수 있어요.</p>
     </section>
 
+    <!-- Simple 2-step form -->
     <form id="order-form" novalidate>
       <div class="box">
-        <div class="box-title">1. 궁금한 항목 선택</div>
+        <div class="box-title">1. 궁금한 항목 <span class="box-hint">필수</span></div>
         <div class="chip-grid" id="topic-grid" role="group" aria-label="운세 항목">
           <button type="button" class="chip selected" data-topic="연애운 (썸·진행)" aria-pressed="true">연애운 (썸·진행)</button>
           <button type="button" class="chip" data-topic="재결합운 · 속마음" aria-pressed="false">재결합운 · 속마음</button>
           <button type="button" class="chip" data-topic="2027 정미년 신년운세" aria-pressed="false">2027 정미년 신년운세</button>
           <button type="button" class="chip" data-topic="금전 · 진로 · 기타" aria-pressed="false">금전 · 진로 · 기타</button>
-          <button type="button" class="chip" data-topic="오늘의 일일운세" aria-pressed="false" style="grid-column:1 / -1;">📅 오늘의 일일운세 (매일 자동 갱신)</button>
+          <button type="button" class="chip full" data-topic="오늘의 일일운세" aria-pressed="false">📅 오늘의 일일운세 (매일 자동 갱신)</button>
         </div>
       </div>
 
       <div class="box">
-        <div class="box-title">2. 정보 입력</div>
-        <div class="row-2">
-          <div class="field">
-            <label for="f-name">닉네임</label>
-            <input id="f-name" type="text" placeholder="예: 민지" autocomplete="nickname" required />
-          </div>
-          <div class="field">
-            <span class="label">성별</span>
-            <div class="seg" id="gender-seg" role="group" aria-label="성별">
-              <button type="button" class="selected" data-val="여성" aria-pressed="true">여성</button>
-              <button type="button" data-val="남성" aria-pressed="false">남성</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="f-birth">생년월일</label>
-            <input id="f-birth" type="date" required />
-          </div>
-          <div class="field">
-            <span class="label">양력 / 음력</span>
-            <div class="seg" id="cal-seg" role="group" aria-label="양력 음력">
-              <button type="button" class="selected" data-val="양력" aria-pressed="true">양력</button>
-              <button type="button" data-val="음력" aria-pressed="false">음력</button>
-            </div>
-          </div>
-        </div>
-
+        <div class="box-title">2. 생년월일 입력 <span class="box-hint">필수 · 나머지 선택</span></div>
         <div class="field">
-          <label for="f-birthtime">태어난 시간 (선택 · 모르면 비워두세요)</label>
-          <input id="f-birthtime" type="time" />
+          <label for="f-birth">생년월일</label>
+          <input id="f-birth" type="date" required />
         </div>
 
-        <div class="partner-wrap open" id="partner-wrap">
-          <p class="partner-hint">연애운 · 재결합운은 상대방 정보가 있으면 더 구체적으로 봐드려요. (선택)</p>
-          <div class="row-2">
-            <div class="field">
-              <label for="f-pbirth">상대방 생년월일 (선택)</label>
-              <input id="f-pbirth" type="date" />
+        <details class="opt-details" id="opt-details">
+          <summary>더 정확하게 보기 (닉네임 · 상대방 · 고민)</summary>
+          <div class="opt-body">
+            <div class="row-2">
+              <div class="field">
+                <label for="f-name">닉네임 (선택)</label>
+                <input id="f-name" type="text" placeholder="예: 민지" autocomplete="nickname" />
+              </div>
+              <div class="field">
+                <span class="label">성별 (선택)</span>
+                <div class="seg" id="gender-seg" role="group" aria-label="성별">
+                  <button type="button" class="selected" data-val="여성" aria-pressed="true">여성</button>
+                  <button type="button" data-val="남성" aria-pressed="false">남성</button>
+                </div>
+              </div>
             </div>
+
+            <div class="row-2">
+              <div class="field">
+                <span class="label">양력 / 음력 (선택)</span>
+                <div class="seg" id="cal-seg" role="group" aria-label="양력 음력">
+                  <button type="button" class="selected" data-val="양력" aria-pressed="true">양력</button>
+                  <button type="button" data-val="음력" aria-pressed="false">음력</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-birthtime">태어난 시간 (선택)</label>
+                <input id="f-birthtime" type="time" />
+              </div>
+            </div>
+
+            <div class="row-2" id="partner-fields">
+              <div class="field">
+                <label for="f-pbirth">상대방 생년월일 (궁합)</label>
+                <input id="f-pbirth" type="date" />
+              </div>
+              <div class="field">
+                <label for="f-pmeta">상대방 성별/음양 (선택)</label>
+                <input id="f-pmeta" type="text" placeholder="예: 남성 · 양력" />
+              </div>
+            </div>
+
             <div class="field">
-              <label for="f-pmeta">상대방 성별 / 양·음력 (선택)</label>
-              <input id="f-pmeta" type="text" placeholder="예: 남성 · 양력" />
+              <label for="f-concern">현재 고민 1줄 (선택)</label>
+              <textarea id="f-concern" placeholder="예: 먼저 연락이 올지 궁금해요."></textarea>
             </div>
           </div>
-        </div>
-
-        <div class="field" style="margin-top:12px;">
-          <label for="f-concern">현재 상황 · 고민 (1~2줄)</label>
-          <textarea id="f-concern" placeholder="예: 3주 전 헤어졌는데 먼저 연락이 올지, 내년 초 흐름이 어떨지 궁금해요." required></textarea>
-        </div>
+        </details>
       </div>
 
       <div class="box">
-        <div class="box-title">3. 바로 결과 보기 · 복채 2,000원(자율)</div>
-        <div class="bank-box" id="bank-display">버튼을 누르면 화면에서 <strong>즉시 맞춤 풀이</strong>가 열립니다.<br />광고 없는 무료 풀이 · 운영을 응원해 주실 분은 아래에서 복채 2,000원을 보내실 수 있어요.<br /><a href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="color:#E9C97E;font-weight:700;text-decoration:underline;display:inline-block;margin-top:8px;">✨ 카카오페이로 복채 2,000원 응원하기 →</a></div>
-        <div class="field" style="margin-top:12px;">
-          <label for="f-depositor">호칭 / 메모 (선택)</label>
-          <input id="f-depositor" type="text" placeholder="예: 김민지 / 선택 입력" />
+        <div class="box-title">3. 타로 카드 3장 뽑기 <span class="box-hint">선택 · 안 고르면 자동</span></div>
+        <div class="tarot-pick-grid" id="tarot-pick-grid" role="group" aria-label="타로 카드 선택">
+          <button type="button" class="tcard-btn" data-slot="0" aria-label="1번 카드">☾<span class="order-num"></span></button>
+          <button type="button" class="tcard-btn" data-slot="1" aria-label="2번 카드">✦<span class="order-num"></span></button>
+          <button type="button" class="tcard-btn" data-slot="2" aria-label="3번 카드">✧<span class="order-num"></span></button>
+          <button type="button" class="tcard-btn" data-slot="3" aria-label="4번 카드">☽<span class="order-num"></span></button>
+          <button type="button" class="tcard-btn" data-slot="4" aria-label="5번 카드">✶<span class="order-num"></span></button>
         </div>
-        <button type="submit" class="btn-primary">지금 바로 운세 풀이 보기</button>
-        <p class="disclaimer">
-          ※ 본 풀이는 사주·명리 기반의 참고·재미용 콘텐츠이며, 의료·법률·투자 등 전문 자문을 대체하지 않습니다. 복채는 자율 후원 방식입니다.
-        </p>
+        <p class="tarot-pick-note" id="tarot-pick-note">마음이 가는 카드 <strong>3장</strong>을 눌러 보세요 (과거 · 현재 · 조언)</p>
       </div>
+
+      <button type="submit" class="btn-primary">무료 타로 & 사주 결과 보기</button>
+      <p class="disclaimer">
+        100% 무료 즉시 확인 · 복채(2,000원)는 결과 확인 후 자율 응원 방식입니다.<br />
+        본 풀이는 참고·재미용 콘텐츠이며 전문 자문을 대체하지 않습니다.
+      </p>
     </form>
 
     <footer class="footer">
-      2,000원 연애·재결합·운세점 · 1:1 비밀 상담<br />
-      계좌 노출 없이 카카오페이로 간편하게 결제할 수 있어요.
+      벨벳타로 · 무료 연애·재결합·운세점<br />
+      입력한 생년월일·고민은 서버에 저장되지 않고 내 기기 안에서만 계산 후 사라집니다.
     </footer>
   </div>
 
@@ -675,13 +748,14 @@
       let selectedTopic = "연애운 (썸·진행)";
       let selectedGender = "여성";
       let selectedCal = "양력";
+      let pickedSlots = [];
       let currentOrderText = "";
 
       function toast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
       }
 
       // Topic chips
@@ -694,8 +768,6 @@
           c.classList.toggle("selected", on);
           c.setAttribute("aria-pressed", String(on));
         });
-        const showPartner = selectedTopic.indexOf("연애운") === 0 || selectedTopic.indexOf("재결합운") === 0;
-        $("partner-wrap").classList.toggle("open", showPartner);
       });
 
       // Segmented toggles
@@ -715,120 +787,39 @@
       bindSeg("gender-seg", (v) => { selectedGender = v; });
       bindSeg("cal-seg", (v) => { selectedCal = v; });
 
-      // Order code: F + 5 digits
-      function makeOrderCode() {
-        let n = "";
-        if (window.crypto && window.crypto.getRandomValues) {
-          const buf = new Uint32Array(1);
-          window.crypto.getRandomValues(buf);
-          n = String(10000 + (buf[0] % 90000));
+      // Interactive 3-card picker
+      function refreshCardUI() {
+        $("tarot-pick-grid").querySelectorAll(".tcard-btn").forEach((btn) => {
+          const slot = Number(btn.dataset.slot);
+          const idx = pickedSlots.indexOf(slot);
+          btn.classList.toggle("picked", idx !== -1);
+          const num = btn.querySelector(".order-num");
+          if (num) num.textContent = idx !== -1 ? String(idx + 1) : "";
+        });
+        const note = $("tarot-pick-note");
+        if (pickedSlots.length === 0) {
+          note.innerHTML = "마음이 가는 카드 <strong>3장</strong>을 눌러 보세요 (과거 · 현재 · 조언)";
+        } else if (pickedSlots.length < 3) {
+          note.innerHTML = "<strong>" + pickedSlots.length + "/3장</strong> 선택됨 · " + (3 - pickedSlots.length) + "장 더 골라 주세요!";
         } else {
-          n = String(10000 + Math.floor(Math.random() * 90000));
+          note.innerHTML = "<strong>3장 선택 완료!</strong> 이제 아래 버튼을 눌러 카드를 뒤집어 보세요 ✨";
         }
-        return "F" + n;
       }
 
-      function formatOrderText(o) {
-        const lines = [
-          "[주문번호 " + o.code + "] " + o.topic + " (2,000원)",
-          "· 닉네임 / 성별: " + o.name + " / " + o.gender,
-          "· 생년월일: " + o.birth + " (" + o.cal + ")" + (o.birthTime ? " · 태어난 시간 " + o.birthTime : " · 태어난 시간 모름")
-        ];
-        if (o.partnerBirth || o.partnerMeta) {
-          const p = [o.partnerBirth || "생년월일 미입력", o.partnerMeta].filter(Boolean).join(" · ");
-          lines.push("· 상대방: " + p);
-        }
-        lines.push("· 입금자명: " + o.depositor);
-        lines.push("· 상황 / 고민: " + o.concern);
-        return lines.join("\n");
-      }
-
-      function legacyCopy(str) {
-        const ta = document.createElement("textarea");
-        ta.value = str;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "0";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        ta.setSelectionRange(0, str.length);
-        let ok = false;
-        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
-        ta.remove();
-        return ok;
-      }
-
-      function applyCopyState(ok, silent) {
-        const note = $("copy-note");
-        if (ok) {
-          note.className = "copy-note ok";
-          note.textContent = "주문 내용이 복사됐어요. 아래 '카카오페이로 2,000원 송금하기' 버튼을 눌러 송금해 주세요!";
-          if (!silent) toast("주문 내용을 복사했어요");
+      $("tarot-pick-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tcard-btn");
+        if (!btn) return;
+        const slot = Number(btn.dataset.slot);
+        const idx = pickedSlots.indexOf(slot);
+        if (idx !== -1) {
+          pickedSlots.splice(idx, 1);
+        } else if (pickedSlots.length < 3) {
+          pickedSlots.push(slot);
         } else {
-          note.className = "copy-note warn";
-          note.textContent = "자동 복사가 되지 않았어요. 아래 주문 내용을 길게 눌러 전체 선택 · 복사하거나 '주문 내용 복사하기' 버튼을 눌러 주세요.";
-          if (!silent) toast("복사 버튼을 다시 눌러 주세요");
+          toast("최대 3장까지 고를 수 있어요");
+          return;
         }
-      }
-
-      async function copyOrder(silent) {
-        let ok = false;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(currentOrderText);
-            ok = true;
-          }
-        } catch (_) {
-          ok = false;
-        }
-        if (!ok) ok = legacyCopy(currentOrderText);
-        applyCopyState(ok, silent);
-        return ok;
-      }
-
-      // Submit → build receipt
-      $("order-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const nameEl = $("f-name");
-        const birthEl = $("f-birth");
-        const concernEl = $("f-concern");
-        const depEl = $("f-depositor");
-
-        if (!nameEl.value.trim()) { nameEl.focus(); toast("닉네임을 입력해 주세요"); return; }
-        if (!birthEl.value) { birthEl.focus(); toast("생년월일을 선택해 주세요"); return; }
-        if (!concernEl.value.trim()) { concernEl.focus(); toast("현재 상황·고민을 적어 주세요"); return; }
-
-        const showPartner = $("partner-wrap").classList.contains("open");
-        const order = {
-          code: makeOrderCode(),
-          topic: selectedTopic,
-          name: nameEl.value.trim(),
-          gender: selectedGender,
-          birth: birthEl.value,
-          cal: selectedCal,
-          birthTime: $("f-birthtime").value || "",
-          partnerBirth: showPartner ? ($("f-pbirth").value || "") : "",
-          partnerMeta: showPartner ? $("f-pmeta").value.trim() : "",
-          concern: concernEl.value.trim(),
-          depositor: depEl.value.trim() || nameEl.value.trim()
-        };
-
-        const reading = generateReading(order);
-        renderReading(reading);
-        currentOrderText = reading.copyText;
-
-        $("rcp-code").textContent = order.code;
-        $("rcp-summary").textContent = order.name + "님 · " + order.topic + " · " + reading.ganji + "년생 (" + reading.zodiac + "띠 · " + reading.element + ")";
-        $("rcp-text").value = currentOrderText;
-
-        $("receipt-box").classList.add("show");
-        $("order-form").style.display = "none";
-
-        $("btn-kakaopay").href = KAKAOPAY_URL;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        toast("맞춤 풀이가 준비됐어요!");
+        refreshCardUI();
       });
 
       function hashStr(str) {
@@ -840,26 +831,108 @@
         return Math.abs(h);
       }
 
+      const TAROT_DECK = [
+        { emoji: "🃏", name: "바보 (The Fool)", mean: "예상 밖의 가벼운 시작이 흐름을 바꿉니다. 계산보다 솔직한 호기심이 행운을 불러요." },
+        { emoji: "🪄", name: "마법사 (The Magician)", mean: "이미 필요한 카드는 내 손에 있어요. 짧은 한 마디가 분위기를 확 끌어옵니다." },
+        { emoji: "🌙", name: "여사제 (High Priestess)", mean: "말로 드러나지 않은 속마음을 읽어야 할 때예요. 직관이 가장 정확한 나침반입니다." },
+        { emoji: "👑", name: "여황제 (The Empress)", mean: "따뜻한 여유와 매력이 자연스럽게 빛나는 시기입니다. 억지로 잡지 않아도 끌려옵니다." },
+        { emoji: "💞", name: "연인 (The Lovers)", mean: "강한 끌림과 선택의 기로가 겹쳐 있어요. 감정의 진심에 충실할수록 방향이 또렷해집니다." },
+        { emoji: "🛡️", name: "전차 (The Chariot)", mean: "망설임을 털어 내고 주도권을 되찾는 카드예요. 속도만 지키면 원하는 쪽으로 움직입니다." },
+        { emoji: "🦁", name: "힘 (Strength)", mean: "밀어붙이기보다 부드러운 인내가 상대의 방어심을 녹여요. 여유가 가장 강한 힘입니다." },
+        { emoji: "🕯️", name: "은둔자 (The Hermit)", mean: "잠시 속도를 줄이고 마음을 정리하는 구간이에요. 혼자만의 시간이 답을 선명하게 합니다." },
+        { emoji: "🎡", name: "운명의 수레바퀴", mean: "정체되던 흐름이 곧 새 국면으로 돌아갑니다. 우연 같은 연락·계기를 가볍게 받아 보세요." },
+        { emoji: "⭐", name: "별 (The Star)", mean: "서운함 뒤에 다시 희망이 켜지는 신호예요. 조급함을 내려놓으면 관계가 부드럽게 회복됩니다." },
+        { emoji: "☀️", name: "태양 (The Sun)", mean: "숨겨진 오해가 걷히고 밝은 확신이 찾아오는 카드입니다. 웃는 태도가 복을 키워요." },
+        { emoji: "🌍", name: "세계 (The World)", mean: "한 사이클이 정리되고 더 단단한 다음 장으로 넘어갑니다. 만족스러운 결실이 가까워요." }
+      ];
+
       const STEMS = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
       const STEM_EL = ["목(木)", "목(木)", "화(火)", "화(火)", "토(土)", "토(土)", "금(金)", "금(金)", "수(水)", "수(水)"];
       const BRANCHES = ["자(子)", "축(丑)", "인(寅)", "묘(卯)", "진(辰)", "사(巳)", "오(午)", "미(未)", "신(申)", "유(酉)", "술(戌)", "해(亥)"];
       const ZODIAC = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
       const EL_TRAIT = {
-        "목(木)": "성장과 직관이 강해 새로운 인연과 가능성을 빠르게 읽어내는 기질이에요. 다만 한 번 마음이 움직이면 상대의 속도보다 앞서갈 수 있어 호흡을 맞추는 것이 중요합니다.",
-        "화(火)": "감정 표현이 솔직하고 따뜻한 온기가 있어 주변에 자연스럽게 시선을 끄는 타입이에요. 2027년 정미년(丁未年)의 불·흙 기운과 맞물려 존재감과 매력이 한층 또렷해집니다.",
-        "토(土)": "신뢰와 안정감을 중시하며 쉽게 흔들리지 않는 단단한 결을 갖고 있어요. 늦게 핀 꽃처럼 진심을 확인할수록 관계가 깊어지는 편입니다.",
-        "금(金)": "기준이 분명하고 섬세한 판단력을 지닌 타입이에요. 말보다 행동과 진정성을 먼저 살피기 때문에, 한 번 마음을 연 인연에는 오래 책임을 다합니다.",
-        "수(水)": "유연한 공감 능력과 깊은 사유를 가진 기질이에요. 겉으로는 담담해 보여도 속으로는 상대의 작은 변화까지 놓치지 않고 오래 기억하는 편입니다."
+        "목(木)": "성장과 직관이 강해 새로운 인연과 가능성을 빠르게 읽어내는 기질이에요. 상대의 속도보다 앞서갈 수 있어 호흡을 맞추는 것이 중요합니다.",
+        "화(火)": "감정 표현이 솔직하고 따뜻한 온기가 있어 주변 시선을 자연스럽게 끄는 타입이에요. 2027년 정미년의 기운과 만나 매력이 한층 또렷해집니다.",
+        "토(土)": "신뢰와 안정감을 중시하며 쉽게 흔들리지 않는 결을 갖고 있어요. 진심을 확인할수록 관계가 깊어지는 편입니다.",
+        "금(金)": "기준이 분명하고 섬세한 판단력을 지닌 타입이에요. 말보다 행동과 진정성을 먼저 살피기 때문에 오래 책임을 다합니다.",
+        "수(水)": "유연한 공감 능력과 깊은 사유를 가진 기질이에요. 겉으론 담담해 보여도 상대의 작은 변화까지 오래 기억하는 편입니다."
       };
       const EL_2027 = {
-        "목(木)": "정미년(丁未年)의 화·토 기운이 목의 에너지를 바깥으로 끌어내는 해예요. 숨겨 두던 마음을 표현할수록 좋은 흐름으로 이어집니다.",
-        "화(火)": "2027년은 같은 화(火)의 온기가 겹쳐 감정과 매력이 크게 살아나는 해입니다. 다만 조급하게 결론 내리기보다 여운을 남기는 편이 유리해요.",
-        "토(土)": "정미년의 화생토(火生土) 기운이 뒷받침되어 관계의 기반이 단단해지는 해예요. 흔들리던 관계가 제자리를 찾기 좋습니다.",
-        "금(金)": "불의 기운이 강한 해라 스스로를 너무 몰아붙이기 쉽지만, 기준을 살짝만 낮추면 뜻밖의 부드러운 인연이 스며듭니다.",
-        "수(水)": "강한 화(火) 기운을 균형 있게 잡아 주는 귀한 흐름이에요. 감정싸움을 피하고 한 템포 쉬어가면 주도권이 자연스럽게 넘어옵니다."
+        "목(木)": "2027 정미년은 숨겨 두던 마음을 표현할수록 좋은 흐름으로 이어지는 해예요.",
+        "화(火)": "2027년은 감정과 매력이 살아나는 해지만, 결론을 서두르기보다 여운을 남기는 편이 유리해요.",
+        "토(土)": "2027년은 관계의 기반이 단단해지고 흔들리던 흐름이 제자리를 찾기 좋은 해예요.",
+        "금(金)": "기준을 살짝만 낮추면 뜻밖의 부드러운 인연이 스며드는 해입니다.",
+        "수(水)": "한 템포 쉬어가면 감정싸움을 피하고 주도권이 자연스럽게 넘어오는 해예요."
       };
       const COLORS = ["딥 와인", "샴페인 골드", "네이비 블루", "세이지 그린", "아이보리", "더스티 로즈"];
       const KEYWORDS = ["기다림보다 리듬", "솔직한 한 문장", "적당한 거리두기", "먼저 웃는 여유", "작은 약속 지키기", "속도 조절"];
+
+      function makeOrderCode() {
+        const n = 10000 + Math.floor(Math.random() * 90000);
+        return "V" + n;
+      }
+
+      function analyzeConcern(concern, name, bestTiming) {
+        const c = (concern || "").trim();
+        if (!c) return null;
+        const who = name ? name + "님" : "질문자님";
+        if (/(먼저\s*연락|연락.*해도|연락.*올까|카톡|문자|디엠|DM|답장)/.test(c)) {
+          return {
+            title: "💬 적어 주신 고민에 대한 답",
+            text:
+              "“" + c + "”\n\n" +
+              "결론부터 말하면, 무겁지 않은 짧은 첫마디라면 먼저 건네는 쪽이 유리합니다. " +
+              "다만 감정이나 이유를 길게 설명하는 장문 대신 ‘잘 지내?’, ‘문득 생각나서 짧게 남겼어’ 같은 한 줄 안부가 상대의 방어심을 가장 크게 낮춰요. " +
+              "보낸 뒤 답장 속도에 바로 흔들리지 말고 최소 하루는 여유를 두세요. " + bestTiming + " 무렵에 대화가 자연스럽게 열릴 흐름입니다."
+          };
+        }
+        if (/(재결합|헤어|이별|전남친|전여친|다시\s*만나|돌아올)/.test(c)) {
+          return {
+            title: "💬 적어 주신 고민에 대한 답",
+            text:
+              "“" + c + "”\n\n" +
+              "지금 흐름에서는 바로 ‘다시 만나자’는 결론을 꺼내기보다, 예전과 달라진 가벼운 온도를 먼저 보여 주는 게 핵심입니다. " +
+              "상대도 지난 시간을 완전히 지웠다고 보긴 어렵지만, 같은 다툼이 반복될까 봐 조심스러운 기색이 강해요. " +
+              "부담 없는 일상 접점을 하나 만들고, " + who + "의 일상이 편안하게 돌아가고 있다는 느낌을 전할수록 재회 가능성이 높아집니다."
+          };
+        }
+        if (/(고백|썸|좋아하|호감|마음|사귀)/.test(c)) {
+          return {
+            title: "💬 적어 주신 고민에 대한 답",
+            text:
+              "“" + c + "”\n\n" +
+              "타이밍을 너무 오래 재기보다, 호감이 묻어나는 구체적인 제안 하나를 건네 보세요. " +
+              "예를 들어 ‘다음에 같이 가자’ 같은 막연한 말보다 날짜·장소가 좁혀진 가벼운 약속이 상대의 확신을 확 끌어올립니다. " +
+              "완벽한 말보다 진심이 담긴 담백한 한 문장이 지금 가장 잘 먹히는 구간이에요."
+          };
+        }
+        if (/(싸움|다툼|냉전|화해|서운|삐)/.test(c)) {
+          return {
+            title: "💬 적어 주신 고민에 대한 답",
+            text:
+              "“" + c + "”\n\n" +
+              "옳고 그름을 가르는 설명보다 ‘네 입장을 이해하려 한다’는 짧은 한 문장이 매듭을 훨씬 빨리 풉니다. " +
+              "감정이 뜨거울 때 바로 결론을 내지 말고, 반나절 이상 숨을 고른 뒤 차분한 말투로 다시 이야기를 꺼내세요."
+          };
+        }
+        if (/(돈|금전|빚|취업|이직|시험|알바|진로|합격|성적)/.test(c)) {
+          return {
+            title: "💬 적어 주신 고민에 대한 답",
+            text:
+              "“" + c + "”\n\n" +
+              "한 번에 크게 뒤집는 무리수보다, 지금 당장 새는 곳을 막고 확률 높은 선택지 하나에 힘을 모으는 편이 훨씬 빠르게 안정을 가져옵니다. " +
+              bestTiming + " 무렵에 현실적인 돌파구나 좋은 제안이 들어오기 쉬운 흐름이니, 지금 할 수 있는 기본 준비부터 단단히 챙겨 두세요."
+          };
+        }
+        return {
+          title: "💬 적어 주신 고민에 대한 답",
+          text:
+            "“" + c + "”\n\n" +
+            "지금 " + who + "이(가) 이 문제를 두고 고민하는 이유는 억지로 답을 서두르기보다 한 템포 정리할 시점이 왔기 때문입니다. " +
+            "오늘 당장 결론 내리지 않아도 괜찮아요. 확인된 사실만 기준으로 가장 부담이 적은 작은 행동 하나부터 먼저 시도해 보면, " +
+            bestTiming + " 무렵에 흐름이 한결 선명해질 거예요."
+        };
+      }
 
       function getGanjiInfo(dateStr) {
         const y = parseInt((dateStr || "2000-01-01").slice(0, 4), 10) || 2000;
@@ -867,13 +940,34 @@
         const d = parseInt((dateStr || "2000-01-01").slice(8, 10), 10) || 1;
         const sIdx = ((y - 4) % 10 + 10) % 10;
         const bIdx = ((y - 4) % 12 + 12) % 12;
+        const seasons = [
+          "겨울 초입의 깊은 집중력", "초봄의 새싹 같은 추진력", "봄 한가운데의 유연한 소통력",
+          "늦봄의 현실 감각", "초여름의 밝은 표현력", "한여름의 뜨거운 몰입력",
+          "늦여름의 균형 감각", "초가을의 섬세한 판단력", "가을 한가운데의 단단한 기준",
+          "늦가을의 차분한 통찰", "초겨울의 깊은 공감력", "한겨울의 묵직한 끈기"
+        ];
         return {
           y, m, d,
           ganji: STEMS[sIdx] + BRANCHES[bIdx],
           zodiac: ZODIAC[bIdx],
           element: STEM_EL[sIdx],
-          elKey: STEM_EL[sIdx].slice(0, 1)
+          seasonTrait: seasons[(m - 1) % 12],
+          dayTone: ["직관형", "행동형", "균형형", "섬세형", "소통형", "집중형", "여유형"][(m * 3 + d) % 7]
         };
+      }
+
+      function pickThreeCards(seed, slots) {
+        const s = slots.length === 3 ? slots : [0, 2, 4];
+        const chosen = [];
+        const used = new Set();
+        const posLabels = ["과거의 흐름", "현재의 마음", "다가올 조언"];
+        for (let i = 0; i < 3; i++) {
+          let idx = (seed + s[i] * 5 + i * 3) % TAROT_DECK.length;
+          while (used.has(idx)) idx = (idx + 1) % TAROT_DECK.length;
+          used.add(idx);
+          chosen.push({ pos: posLabels[i], ...TAROT_DECK[idx] });
+        }
+        return chosen;
       }
 
       function generateReading(order) {
@@ -882,71 +976,73 @@
         const todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
         const isDaily = order.topic.includes("일일운세");
         const seedKey = isDaily
-          ? (order.birth + "|daily|" + todayStr + "|" + order.gender)
-          : (order.birth + "|" + order.topic + "|" + order.gender + "|" + (order.birthTime || "") + "|" + (order.partnerBirth || ""));
+          ? (order.birth + "|daily|" + todayStr + "|" + order.slots.join(",") + "|" + (order.concern || ""))
+          : (order.birth + "|" + me.m + "-" + me.d + "|" + order.topic + "|" + order.gender + "|" + (order.birthTime || "") + "|" + (order.partnerBirth || "") + "|" + order.slots.join(",") + "|" + (order.concern || ""));
         const seed = hashStr(seedKey);
+        const cards = pickThreeCards(seed, order.slots);
         const luckyColor = COLORS[seed % COLORS.length];
         const luckyNum = ((seed >> 3) % 9) + 1;
         const luckyKey = KEYWORDS[(seed >> 5) % KEYWORDS.length];
         const timingMonths = [
-          "1~2월 (겨울 끝자락, 마음이 먼저 움직이는 시기)",
-          "3~4월 (봄 초입, 대화와 연락이 자연스럽게 트이는 시기)",
-          "5~6월 (상반기 후반, 관계의 방향이 선명해지는 시기)",
-          "7~8월 (한여름, 감정 표현과 결단이 힘을 얻는 시기)",
-          "9~10월 (초가을, 오해가 풀리고 균형을 되찾는 시기)",
-          "11~12월 (연말, 다음 해까지 이어질 인연이 굳어지는 시기)"
+          "1~2월 (마음이 먼저 움직이는 시기)",
+          "3~4월 (대화와 연락이 자연스럽게 트이는 시기)",
+          "5~6월 (관계의 방향이 선명해지는 시기)",
+          "7~8월 (감정 표현과 결단이 힘을 얻는 시기)",
+          "9~10월 (오해가 풀리고 균형을 되찾는 시기)",
+          "11~12월 (다음 해까지 이어질 인연이 굳어지는 시기)"
         ];
         const bestTiming = timingMonths[(seed >> 7) % timingMonths.length];
+        const concernAnswer = analyzeConcern(order.concern, order.name, bestTiming);
 
         let mainTitle = "핵심 풀이";
         let mainBody = "";
+        const caller = order.name || "회원";
         if (order.topic.includes("재결합")) {
           mainTitle = "재결합운 · 속마음 흐름";
           const opts = [
-            "상대방 쪽에서도 관계가 완전히 지워졌다고 보기는 어렵습니다. 다만 먼저 손을 내밀기엔 자존심과 망설임이 겹쳐 있는 흐름이에요.\n\n연락을 재촉하기보다 짧은 안부나 일상적인 접점으로 부담을 낮추는 쪽이 훨씬 잘 통합니다. 감정을 길게 쏟아내는 장문은 오히려 방어심을 키울 수 있으니 가볍게 여지를 남기세요.",
-            "지금은 서로의 감정이 식었다기보다 지친 마음이 앞선 구간에 가깝습니다. 잠시 숨 고를 시간이 지나야 '그래도 그때가 괜찮았지' 하는 생각이 또렷해지는 흐름이에요.\n\n특히 " + bestTiming + " 무렵에 상대 쪽에서 먼저 신호를 보내거나 우연한 계기가 생기기 좋습니다. 그때 과거의 서운함보다 달라진 분위기를 보여 주는 것이 핵심이에요.",
-            "두 분의 흐름은 당장 결론을 내기보다 온도 차를 줄이는 과정이 먼저 필요합니다. 마음이 남아 있더라도 같은 패턴이 반복될까 봐 조심스러워하는 기색이 읽힙니다.\n\n지금은 관계를 다시 묶으려 하기보다 내 컨디션과 일상을 먼저 정돈해 두세요. 한결 편안해진 모습을 보일 때 상대의 관심도 다시 움직입니다."
+            "상대방 쪽에서도 관계가 완전히 지워졌다고 보기는 어렵습니다. 다만 먼저 손을 내밀기엔 자존심과 망설임이 겹쳐 있는 흐름이에요.\n\n연락을 재촉하기보다 짧은 안부나 일상적인 접점으로 부담을 낮추는 쪽이 훨씬 잘 통합니다.",
+            "지금은 감정이 식었다기보다 지친 마음이 앞선 구간에 가깝습니다. 숨 고를 시간이 지나야 '그래도 그때가 괜찮았지' 하는 생각이 또렷해지는 흐름이에요.\n\n특히 " + bestTiming + " 무렵에 먼저 신호가 오거나 우연한 계기가 생기기 좋습니다.",
+            "두 분의 흐름은 당장 결론을 내기보다 온도 차를 줄이는 과정이 먼저 필요합니다. 한결 편안해진 모습을 보일 때 상대의 관심도 다시 움직여요."
           ];
           mainBody = opts[seed % opts.length];
         } else if (order.topic.includes("연애")) {
           mainTitle = "연애운 · 썸과 진행 흐름";
           const opts = [
-            "호감이 오가지만 서로 확신을 기다리느라 속도가 조금 더딘 구간입니다. 먼저 작은 질문이나 가벼운 약속 하나만 건네도 관계가 의외로 부드럽게 앞으로 나아가요.\n\n지금은 완벽한 타이밍을 재기보다 진심이 묻어나는 담백한 표현이 가장 큰 힘을 발휘합니다.",
-            "주변 시선이나 생각보다 '함께 있을 때의 편안함'이 인연을 결정짓는 흐름이에요. 겉으로 티가 크게 나지 않아도 상대는 " + order.name + "님의 말투와 태도를 꽤 섬세하게 기억하고 있습니다.\n\n" + bestTiming + " 전후로 관계가 한 단계 가까워질 계기가 보입니다.",
-            "매력이 자연스럽게 드러나는 시기라 관심의 폭은 넓어지는 편입니다. 다만 여러 갈래에 에너지를 나누기보다, 대화할 때 숨이 편한 한 사람에게 집중할수록 만족도가 훨씬 커져요."
+            "호감이 오가지만 서로 확신을 기다리느라 속도가 조금 더딘 구간입니다. 작은 질문이나 가벼운 약속 하나만 건네도 관계가 부드럽게 앞으로 나아가요.",
+            "상대는 " + caller + "님의 말투와 태도를 꽤 섬세하게 기억하고 있습니다. " + bestTiming + " 전후로 한 단계 가까워질 계기가 보여요.",
+            "매력이 자연스럽게 드러나는 시기라 관심의 폭은 넓어집니다. 대화할 때 숨이 편한 한 사람에게 집중할수록 만족도가 커져요."
           ];
           mainBody = opts[seed % opts.length];
-        } else if (order.topic.includes("일일운세")) {
-          const totalScore = 70 + (seed % 29);
+        } else if (isDaily) {
+          const totalScore = 72 + (seed % 27);
           const lovePool = [
-            "가벼운 안부나 웃음 한 번이 분위기를 부드럽게 풀어 줘요. 먼저 말 걸기 좋은 날입니다.",
-            "상대의 반응에 일희일비하기보다 내 여유로운 속도를 지키면 오히려 관심이 따라옵니다.",
-            "오랜만에 떠오르는 사람이나 지나친 인연에게서 반가운 소식이 닿기 쉬운 흐름이에요."
+            "가벼운 안부나 웃음 한 번이 분위기를 부드럽게 풀어 줘요.",
+            "내 여유로운 속도를 지키면 오히려 관심이 따라옵니다.",
+            "오랜만에 떠오르는 인연에게서 반가운 소식이 닿기 쉬운 날이에요."
           ];
           const moneyPool = [
-            "작은 지출만 한 번 더 점검해도 하루가 훨씬 가벼워져요. 충동 결제만 잠시 미루세요.",
-            "미뤄 두었던 할 일이나 정리를 끝내면 생각보다 빠르게 마음이 개운해집니다.",
-            "혼자 끙끙대던 일에 주변의 짧은 조언이 뜻밖의 실마리가 되는 날이에요."
+            "작은 지출만 한 번 더 점검해도 하루가 훨씬 가벼워져요.",
+            "미뤄 두었던 할 일을 끝내면 마음이 개운해집니다.",
+            "주변의 짧은 조언이 뜻밖의 실마리가 되는 날이에요."
           ];
           const timePool = ["오전 9~11시", "오후 1~3시", "오후 5~7시", "밤 9~11시"];
-          mainTitle = "📅 " + todayStr + " 오늘의 일일운세 (종합 " + totalScore + "점)";
+          mainTitle = "📅 " + todayStr + " 오늘의 일일운세 (" + totalScore + "점)";
           mainBody =
             "· 연애·대인: " + lovePool[seed % lovePool.length] + "\n" +
             "· 금전·할 일: " + moneyPool[(seed >> 2) % moneyPool.length] + "\n" +
-            "· 오늘의 황금 시간대: " + timePool[(seed >> 4) % timePool.length] + "\n\n" +
-            "내일이 되면 날짜에 맞춰 새로운 운세로 자동 업데이트돼요!";
+            "· 황금 시간대: " + timePool[(seed >> 4) % timePool.length];
         } else if (order.topic.includes("2027")) {
-          mainTitle = "2027년 정미년(丁未年) 전체 흐름";
-          mainBody = "상반기는 그동안 쌓인 피로를 털어 내고 내 기준을 다시 세우는 정비 구간입니다. 억지로 속도를 올리기보다 작은 성취를 꾸준히 쌓는 편이 훨씬 크게 돌아옵니다.\n\n하반기로 갈수록 새로운 제안이나 사람 덕을 보는 흐름이 살아나요. 특히 " + bestTiming + " 무렵의 선택이 2027년 전체의 만족도를 좌우합니다.";
+          mainTitle = "2027년 정미년 전체 흐름";
+          mainBody = "상반기는 피로를 털고 내 기준을 세우는 정비 구간입니다. 하반기로 갈수록 새로운 제안과 사람 덕을 보는 흐름이 살아나요.\n\n특히 " + bestTiming + " 무렵의 선택이 2027년 만족도를 좌우합니다.";
         } else {
           mainTitle = "금전 · 진로 · 현실 흐름";
-          mainBody = "단번에 판을 뒤집는 무리수보다 새는 구멍을 막고 확실한 선택지에 집중할 때 성과가 빠르게 안정되는 흐름입니다.\n\n" + bestTiming + " 무렵에는 주변의 정보나 제안 중에서 진짜와 소음을 가려내는 눈이 특히 중요해요. 조급한 결정만 피해도 손해는 크게 줄고 기회가 남습니다.";
+          mainBody = "단번의 무리수보다 새는 구멍을 막고 확실한 선택지에 집중할 때 성과가 빠르게 안정되는 흐름입니다. " + bestTiming + " 무렵에는 진짜와 소음을 가려내는 눈이 특히 중요해요.";
         }
 
         const cautionPool = [
-          "상대의 짧은 답장이나 침묵을 최악의 의미로 단정하지 마세요. 대부분은 내 잘못보다 상대의 컨디션·바쁨 문제일 가능성이 큽니다.",
-          "감정이 가장 올라온 밤 시간대의 충동적인 연락·결정은 하루만 미뤄 두세요. 다음 날 낮에 보면 훨씬 나은 선택이 보입니다.",
-          "주변의 과한 추측이나 인터넷 글에 흔들리기보다, 내가 직접 확인한 사실만 기준으로 삼는 편이 마음을 지킵니다."
+          "상대의 짧은 답장이나 침묵을 최악의 의미로 단정하지 마세요.",
+          "감정이 올라온 밤 시간대의 충동적인 연락·결정은 하루만 미뤄 두세요.",
+          "주변 추측보다 내가 직접 확인한 사실만 기준으로 삼는 편이 마음을 지킵니다."
         ];
         const caution = cautionPool[(seed >> 2) % cautionPool.length];
 
@@ -956,58 +1052,40 @@
           const pairSeed = hashStr(order.birth + ":" + order.partnerBirth);
           const score = 68 + (pairSeed % 28);
           const compatTexts = [
-            "서로 다른 결을 가지고 있어 처음엔 속도가 엇갈릴 수 있지만, 한 번 리듬이 맞으면 빈틈을 자연스럽게 메워 주는 조합이에요.",
-            "대화가 통하기 시작하면 시간 가는 줄 모르는 타입의 인연입니다. 감정 표현의 방식만 서로 존중하면 오래 이어질 힘이 충분해요.",
-            "비슷한 고집을 지닌 만큼 부딪힐 땐 정면충돌하기 쉽지만, 한 발만 양보하면 다시 빠르게 가까워지는 강한 끌림의 궁합입니다."
+            "처음엔 속도가 엇갈릴 수 있지만 리듬이 맞으면 빈틈을 자연스럽게 메워 주는 조합이에요.",
+            "대화가 통하기 시작하면 시간 가는 줄 모르는 타입의 인연입니다.",
+            "한 발만 양보하면 다시 빠르게 가까워지는 강한 끌림의 궁합입니다."
           ];
           compatBlock = {
-            title: "상대방과의 궁합 (" + p.ganji + "년생 · " + p.zodiac + "띠 · " + p.element + ")",
+            title: "상대방 궁합 (" + p.ganji + "년생 · " + p.zodiac + "띠)",
             score: score + "점",
             text: compatTexts[pairSeed % compatTexts.length]
           };
         }
 
         const blocks = [
-          {
-            title: "기본 기질 · 2027 정미년(丁未年) 상성",
-            text: EL_TRAIT[me.element] + "\n\n" + EL_2027[me.element]
-          },
           { title: mainTitle, text: mainBody },
+          { title: "사주 기질 · 생월/일 결 (" + me.m + "월 " + me.d + "일 · " + me.dayTone + ")", text: me.seasonTrait + "을 타고난 " + me.dayTone + " 기질이에요. " + EL_TRAIT[me.element] + "\n\n" + EL_2027[me.element] },
           { title: "주목할 타이밍 & 조심할 점", text: "· 유리한 시기: " + bestTiming + "\n· 유의할 점: " + caution }
         ];
-        if (compatBlock) {
-          blocks.splice(2, 0, {
-            title: compatBlock.title,
-            score: compatBlock.score,
-            text: compatBlock.text
-          });
-        }
+        if (compatBlock) blocks.splice(1, 0, compatBlock);
+        if (concernAnswer) blocks.unshift(concernAnswer);
 
-        const summaryLines = [
-          "[" + order.code + "] " + order.name + "님 · " + order.topic,
+        const copyLines = [
+          "[" + order.code + "] 벨벳타로 · " + order.topic,
+          "· 타로 3장: " + cards.map((c) => c.pos + " [" + c.name + "]").join(" / "),
           "· 기본: " + me.ganji + "년생 (" + me.zodiac + "띠 · " + me.element + ")",
-          "· 고민: " + order.concern,
+          order.concern ? ("· 고민: " + order.concern) : "",
           "",
-          "[핵심 풀이]",
           mainBody,
-          compatBlock ? ("\n[상대방 궁합 · " + compatBlock.score + "]\n" + compatBlock.text) : "",
+          compatBlock ? ("\n[상대방 궁합 " + compatBlock.score + "] " + compatBlock.text) : "",
           "\n· 유리한 시기: " + bestTiming,
           "· 유의할 점: " + caution,
-          "· 행운 포인트: 색 " + luckyColor + " / 숫자 " + luckyNum + " / 키워드 '" + luckyKey + "'",
-          "",
-          "※ 복채(자율 2,000원): " + KAKAOPAY_URL
-        ].filter((line) => line !== undefined);
+          "· 행운 포인트: " + luckyColor + " / 숫자 " + luckyNum + " / '" + luckyKey + "'",
+          "※ 자율 복채(2,000원): " + KAKAOPAY_URL
+        ].filter(Boolean);
 
-        return {
-          ganji: me.ganji,
-          zodiac: me.zodiac,
-          element: me.element,
-          blocks,
-          luckyColor,
-          luckyNum,
-          luckyKey,
-          copyText: summaryLines.join("\n")
-        };
+        return { ganji: me.ganji, zodiac: me.zodiac, element: me.element, cards, blocks, luckyColor, luckyNum, luckyKey, copyText: copyLines.join("\n") };
       }
 
       function renderReading(r) {
@@ -1023,6 +1101,21 @@
           meta.appendChild(span);
         });
         wrap.appendChild(meta);
+
+        // Revealed 3 tarot cards
+        const tgrid = document.createElement("div");
+        tgrid.className = "tarot-result-grid";
+        r.cards.forEach((c) => {
+          const card = document.createElement("div");
+          card.className = "tarot-face";
+          card.innerHTML =
+            "<div class='tarot-pos'>" + c.pos + "</div>" +
+            "<div class='tarot-emoji'>" + c.emoji + "</div>" +
+            "<div class='tarot-name'>" + c.name + "</div>" +
+            "<p class='tarot-meaning'>" + c.mean + "</p>";
+          tgrid.appendChild(card);
+        });
+        wrap.appendChild(tgrid);
 
         r.blocks.forEach((b, idx) => {
           const div = document.createElement("div");
@@ -1041,77 +1134,93 @@
           div.appendChild(p);
           wrap.appendChild(div);
 
-          // Place gentle inline tip banner right after core reading / compatibility
-          if (idx === (r.blocks.length >= 4 ? 2 : 1)) {
+          if (idx === 0) {
             const tip = document.createElement("div");
             tip.className = "tip-inline";
-            const txt = document.createElement("div");
-            txt.className = "tip-inline-text";
-            txt.innerHTML = "<strong>광고 없는 무료 풀이</strong>가 와닿았다면?<br />작은 복채(2,000원) 남기고 오늘 좋은 기운 챙겨가세요 ✨";
-            const a = document.createElement("a");
-            a.className = "tip-inline-btn";
-            a.href = KAKAOPAY_URL;
-            a.target = "_blank";
-            a.rel = "noopener";
-            a.textContent = "복채 2,000원 →";
-            tip.appendChild(txt);
-            tip.appendChild(a);
+            tip.innerHTML =
+              "<div class='tip-inline-text'><strong>광고 없는 무료 풀이</strong>가 와닿았다면?<br />작은 복채(2,000원) 남기고 좋은 기운 챙겨가세요 ✨</div>" +
+              "<a class='tip-inline-btn' href='" + KAKAOPAY_URL + "' target='_blank' rel='noopener'>복채 2,000원 →</a>";
             wrap.appendChild(tip);
           }
         });
 
         const lucky = document.createElement("div");
         lucky.className = "reading-lucky";
-        [
-          ["행운의 색", r.luckyColor],
-          ["행운의 숫자", String(r.luckyNum)],
-          ["오늘의 키워드", r.luckyKey]
-        ].forEach(([lbl, val]) => {
+        [["행운의 색", r.luckyColor], ["행운의 숫자", String(r.luckyNum)], ["오늘의 키워드", r.luckyKey]].forEach(([lbl, val]) => {
           const item = document.createElement("div");
           item.className = "lucky-item";
-          const sp = document.createElement("span");
-          sp.textContent = lbl;
-          const st = document.createElement("strong");
-          st.textContent = val;
-          item.appendChild(sp);
-          item.appendChild(st);
+          item.innerHTML = "<span>" + lbl + "</span><strong>" + val + "</strong>";
           lucky.appendChild(item);
         });
         wrap.appendChild(lucky);
       }
 
-      $("btn-copy-order").addEventListener("click", () => {
-        copyOrder(false);
+      $("order-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const birthEl = $("f-birth");
+        if (!birthEl.value) {
+          birthEl.focus();
+          toast("생년월일만 입력하면 바로 볼 수 있어요!");
+          return;
+        }
+        const slots = pickedSlots.length === 3 ? pickedSlots.slice() : [0, 2, 4];
+        const order = {
+          code: makeOrderCode(),
+          topic: selectedTopic,
+          name: $("f-name").value.trim(),
+          gender: selectedGender,
+          birth: birthEl.value,
+          cal: selectedCal,
+          birthTime: $("f-birthtime").value || "",
+          partnerBirth: $("f-pbirth").value || "",
+          partnerMeta: $("f-pmeta").value.trim(),
+          concern: $("f-concern").value.trim(),
+          slots
+        };
+        const reading = generateReading(order);
+        renderReading(reading);
+        currentOrderText = reading.copyText;
+
+        $("rcp-code").textContent = order.code;
+        $("rcp-summary").textContent = (order.name ? order.name + "님 · " : "") + order.topic + " · " + reading.ganji + "년생 (" + reading.zodiac + "띠)";
+        $("rcp-text").value = currentOrderText;
+
+        $("sample-preview").style.display = "none";
+        $("order-form").style.display = "none";
+        $("receipt-box").classList.add("show");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        toast("타로 3장과 풀이가 열렸어요 ✨");
+      });
+
+      $("btn-copy-order").addEventListener("click", async () => {
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(currentOrderText);
+            ok = true;
+          }
+        } catch (_) {}
+        if (!ok) {
+          const ta = document.createElement("textarea");
+          ta.value = currentOrderText;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { ok = document.execCommand("copy"); } catch (_) {}
+          ta.remove();
+        }
+        toast(ok ? "풀이 내용을 복사했어요" : "아래 텍스트를 길게 눌러 복사해 주세요");
       });
 
       $("btn-new-order").addEventListener("click", () => {
-        $("order-form").reset();
-        // reset segmented/toggle UI back to defaults
-        selectedTopic = "연애운 (썸·진행)";
-        selectedGender = "여성";
-        selectedCal = "양력";
-        $("topic-grid").querySelectorAll(".chip").forEach((c, i) => {
-          const on = i === 0;
-          c.classList.toggle("selected", on);
-          c.setAttribute("aria-pressed", String(on));
-        });
-        ["gender-seg", "cal-seg"].forEach((id) => {
-          $(id).querySelectorAll("button").forEach((b, i) => {
-            const on = i === 0;
-            b.classList.toggle("selected", on);
-            b.setAttribute("aria-pressed", String(on));
-          });
-        });
-        $("partner-wrap").classList.add("open");
+        pickedSlots = [];
+        refreshCardUI();
         $("receipt-box").classList.remove("show");
+        $("sample-preview").style.display = "block";
         $("order-form").style.display = "block";
-        $("copy-note").className = "copy-note";
-        $("copy-note").textContent = "광고 없는 무료 풀이예요 · 도움이 되셨다면 작은 복채(2,000원) 남기고 좋은 기운 챙겨가세요 ✨";
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
-
-      // Set up KakaoPay link
-      $("btn-kakaopay").href = KAKAOPAY_URL;
     })();
   </script>
 </body>

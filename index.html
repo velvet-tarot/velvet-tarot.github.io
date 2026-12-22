@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>2,000원 연애·재결합·운세점</title>
-  <meta name="description" content="2,000원에 연애운·재결합운·2027 정미년 신년운세를 1:1로 꼼꼼하게 정리해 드리는 운세점. 주문서 작성 후 오픈채팅으로 접수해 주세요." />
+  <meta name="description" content="2,000원에 연애운·재결합운·2027 정미년 신년운세를 1:1로 꼼꼼하게 정리해 드리는 운세점. 주문서 작성 후 카카오페이로 간편하게 송금해 주세요." />
   <meta name="theme-color" content="#141026" />
   <meta property="og:title" content="2,000원 연애·재결합·운세점" />
   <meta property="og:description" content="한 줄 컷 말고, 상황 맞춰 꼼꼼하게 정리해 드리는 1:1 풀이 · 전 항목 2,000원" />
@@ -442,7 +442,7 @@
     <div class="steps" aria-label="이용 방법">
       <div class="step"><b><span class="n">1</span>주문서 작성</b>아래 항목과 정보를 입력해 주세요.</div>
       <div class="step"><b><span class="n">2</span>주문 내용 복사</b>접수 번호가 담긴 주문 내용을 복사해요.</div>
-      <div class="step"><b><span class="n">3</span>오픈채팅으로 전송</b>복사한 내용을 붙여넣어 보내면 입금 계좌를 1:1로 안내해 드려요.</div>
+      <div class="step"><b><span class="n">3</span>카카오페이 송금</b>복사한 주문 내용과 함께 카카오페이로 2,000원을 바로 보내 주세요.</div>
     </div>
 
     <section class="receipt" id="receipt-box" aria-live="polite">
@@ -450,14 +450,14 @@
       <p>접수 번호 <span class="receipt-code" id="rcp-code">-</span></p>
       <p id="rcp-summary"></p>
       <textarea class="receipt-text" id="rcp-text" readonly aria-label="주문 요약 내용"></textarea>
-      <p class="copy-note" id="copy-note">주문 내용을 복사한 뒤 오픈채팅방에 붙여넣어 보내주세요.</p>
+      <p class="copy-note" id="copy-note">아래 버튼으로 카카오페이 2,000원 송금을 완료해 주세요. (주문 내용은 보관·전달용으로 복사할 수 있어요)</p>
       <div class="receipt-actions">
-        <button type="button" class="btn-primary" id="btn-copy-order">주문 내용 복사하기</button>
-        <a class="btn-ghost btn-rose" id="btn-openchat" href="#" target="_blank" rel="noopener" hidden>오픈채팅방으로 이동</a>
+        <a class="btn-primary" id="btn-kakaopay" href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">카카오페이로 2,000원 송금하기</a>
+        <button type="button" class="btn-ghost btn-rose" id="btn-copy-order">주문 내용 복사하기</button>
         <button type="button" class="btn-ghost" id="btn-new-order">처음부터 다시 작성</button>
       </div>
-      <p class="openchat-notice" id="openchat-notice">오픈채팅방에 복사한 주문 내용을 붙여넣어 보내주시면, 1:1로 입금 계좌를 안내해 드려요.</p>
-      <p class="receipt-sub">오픈채팅에서 입금 계좌를 안내받은 뒤 <strong>2,000원</strong>을 입금해 주시면, 확인 후 순서대로 1:1 풀이를 보내드립니다.</p>
+      <p class="openchat-notice" id="openchat-notice">입금자명과 주문서 작성 시 적은 이름이 같으면 확인이 더 빨라요!</p>
+      <p class="receipt-sub">카카오페이로 <strong>2,000원</strong> 송금이 확인되면, 순서대로 1:1 맞춤 풀이를 준비해 드립니다.</p>
     </section>
 
     <form id="order-form" novalidate>
@@ -527,11 +527,11 @@
       </div>
 
       <div class="box">
-        <div class="box-title">3. 입금 안내 · 2,000원</div>
-        <div class="bank-box" id="bank-display">오픈채팅에서 1:1로 입금 계좌를 안내해 드립니다.</div>
+        <div class="box-title">3. 카카오페이 송금 · 2,000원</div>
+        <div class="bank-box" id="bank-display">계좌번호 노출 없이 카카오페이로 바로 2,000원을 보낼 수 있어요.<br /><a href="https://qr.kakaopay.com/FObvbdfj03e809814" target="_blank" rel="noopener" style="color:#E9C97E;font-weight:700;text-decoration:underline;display:inline-block;margin-top:6px;">카카오페이로 2,000원 송금 열기 →</a></div>
         <div class="field" style="margin-top:12px;">
-          <label for="f-depositor">입금자명</label>
-          <input id="f-depositor" type="text" placeholder="예: 김민지 / 오픈채팅 닉네임" required />
+          <label for="f-depositor">입금자명 (또는 회신받을 연락처·닉네임)</label>
+          <input id="f-depositor" type="text" placeholder="예: 김민지 / 인스타 @id" required />
         </div>
         <button type="submit" class="btn-primary">주문서 만들기 (2,000원)</button>
         <p class="disclaimer">
@@ -542,15 +542,14 @@
 
     <footer class="footer">
       2,000원 연애·재결합·운세점 · 1:1 비밀 상담<br />
-      문의와 접수는 오픈채팅에서 받고 있어요.
+      계좌 노출 없이 카카오페이로 간편하게 결제할 수 있어요.
     </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // ▼ 오픈채팅방 주소를 따옴표 안에 넣으면 '오픈채팅방으로 이동' 버튼이 자동으로 나타납니다. (예: "https://open.kakao.com/o/xxxxxxxx")
-    const OPENCHAT_URL = "";
+    const KAKAOPAY_URL = "https://qr.kakaopay.com/FObvbdfj03e809814";
 
     (function () {
       const $ = (id) => document.getElementById(id);
@@ -649,9 +648,7 @@
         const note = $("copy-note");
         if (ok) {
           note.className = "copy-note ok";
-          note.textContent = OPENCHAT_URL
-            ? "주문 내용이 복사됐어요. 아래 '오픈채팅방으로 이동'을 눌러 붙여넣어 보내주세요."
-            : "주문 내용이 복사됐어요. 오픈채팅방에 붙여넣어 보내주세요.";
+          note.textContent = "주문 내용이 복사됐어요. 아래 '카카오페이로 2,000원 송금하기' 버튼을 눌러 송금해 주세요!";
           if (!silent) toast("주문 내용을 복사했어요");
         } else {
           note.className = "copy-note warn";
@@ -712,14 +709,8 @@
         $("receipt-box").classList.add("show");
         $("order-form").style.display = "none";
 
-        if (OPENCHAT_URL) {
-          $("btn-openchat").href = OPENCHAT_URL;
-          $("btn-openchat").hidden = false;
-          $("openchat-notice").textContent = "'오픈채팅방으로 이동'을 누른 뒤 복사한 주문 내용을 붙여넣어 보내주세요.";
-        } else {
-          $("btn-openchat").hidden = true;
-          $("openchat-notice").textContent = "지금은 오픈채팅 링크가 아직 연결 전이에요. 위에서 복사한 주문 내용을 오픈채팅방에 붙여넣어 보내주시면, 1:1로 입금 계좌를 안내해 드려요.";
-        }
+        $("btn-kakaopay").href = KAKAOPAY_URL;
+        $("openchat-notice").textContent = "입금자명과 주문서 작성 시 적은 이름이 같으면 확인이 더 빨라요!";
 
         window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -753,14 +744,12 @@
         $("receipt-box").classList.remove("show");
         $("order-form").style.display = "block";
         $("copy-note").className = "copy-note";
-        $("copy-note").textContent = "주문 내용을 복사한 뒤 오픈채팅방에 붙여넣어 보내주세요.";
+        $("copy-note").textContent = "아래 버튼으로 카카오페이 2,000원 송금을 완료해 주세요.";
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      // Set up OpenChat link if configured
-      if (OPENCHAT_URL) {
-        $("btn-openchat").href = OPENCHAT_URL;
-      }
+      // Set up KakaoPay link
+      $("btn-kakaopay").href = KAKAOPAY_URL;
     })();
   </script>
 </body>
